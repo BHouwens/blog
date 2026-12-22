@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, toRoman, withBase } from '../lib/site';
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const serialPosts = allPosts
+  .filter((p) => p.data.seriesSlug === 'building-a-1-man-hedge-fund')
+  .sort((a, b) => (a.data.issue ?? 0) - (b.data.issue ?? 0));
+---
+
+<BaseLayout currentPath="home">
+  <section class="front-intro">
+    <p class="kicker">Serialized Field Notes</p>
+    <h1>How markets actually behave when you stop playing against the chart.</h1>
+    <p>
+      Essays and serialized dispatches from building a one-person systematic research desk — on
+      counterparties, why smart stories fail, real-world friction, and the craft of running a calm
+      machine.
+    </p>
+  </section>
+
+  {
+    serialPosts.length > 0 && (
+      <section class="series-banner">
+        <p class="kicker">Current Serial · {serialPosts.length} {serialPosts.length === 1 ? 'Issue' : 'Issues'} Published</p>
+        <h2>Building a 1-Man Hedge Fund</h2>
+        <p>
+          No outside investors, no Manhattan glass tower, and no billion-dollar size curse — a
+          five-part field log on what survives after testing hundreds of hypotheses.
+        </p>
+        <a class="series-link" href={withBase('series/building-a-1-man-hedge-fund/')}>
+          Read the serial table of contents →
+        </a>
+      </section>
+    )
+  }
+
+  <h2 class="section-heading">Latest Dispatches</h2>
+  <ol class="post-list">
+    {
+      allPosts.map((post) => {
+        const issueTag =
+          post.data.issueLabel || (post.data.issue ? `Issue ${toRoman(post.data.issue)}` : null);
+        return (
+          <li class="post-item">
+            <div class="post-meta-row">
+              {issueTag && <span class="issue-badge">{issueTag}</span>}
+              {post.data.series && <span>{post.data.series}</span>}
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            </div>
+            <h3 class="post-item-title">
+              <a href={withBase(`posts/${post.id}/`)}>{post.data.title}</a>
+            </h3>
+            {post.data.subtitle && <p class="post-item-subtitle">{post.data.subtitle}</p>}
+          </li>
+        );
+      })
+    }
+  </ol>
+</BaseLayout>

@@ -1,0 +1,205 @@
+---
+import '../styles/theme.css';
+import '../styles/global.css';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, withBase } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  currentPath = '',
+} = Astro.props;
+
+const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={withBase('rss.xml')} />
+
+    <!-- Editorial Google Fonts (Newsreader + Source Serif 4 + Inter + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved reading preferences before first paint to prevent flash -->
+    <script is:inline>
+      (() => {
+        try {
+          const root = document.documentElement;
+          const paper = localStorage.getItem('ed-paper');
+          const type = localStorage.getItem('ed-type');
+          const measure = localStorage.getItem('ed-measure');
+          if (paper && paper !== 'paper') root.dataset.paper = paper;
+          if (type && type !== 'classic') root.dataset.type = type;
+          if (measure && measure !== 'default') root.dataset.measure = measure;
+        } catch {}
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <header class="masthead">
+        <div class="masthead-inner">
+          <a href={withBase('')} class="masthead-brand">
+            <span class="masthead-title">{SITE_TITLE}</span>
+            <span class="masthead-tagline">{SITE_TAGLINE}</span>
+          </a>
+
+          <nav class="masthead-nav" aria-label="Primary">
+            <a href={withBase('')} aria-current={currentPath === 'home' ? 'page' : undefined}>Dispatches</a>
+            <a
+              href={withBase('series/building-a-1-man-hedge-fund/')}
+              aria-current={currentPath === 'series' ? 'page' : undefined}
+            >
+              The Serial
+            </a>
+            <a href={withBase('about/')} aria-current={currentPath === 'about' ? 'page' : undefined}>Colophon</a>
+            <a href={withBase('rss.xml')}>RSS</a>
+
+            <div class="style-drawer">
+              <button
+                type="button"
+                class="style-toggle"
+                id="style-toggle-btn"
+                aria-expanded="false"
+                aria-controls="style-panel"
+              >
+                Aa · Paper
+              </button>
+
+              <div class="style-panel" id="style-panel" hidden>
+                <div class="style-group">
+                  <span class="style-label">Paper &amp; Ink</span>
+                  <div class="style-pills" data-pref="paper">
+                    <button type="button" class="style-pill" data-val="paper">Strand</button>
+                    <button type="button" class="style-pill" data-val="white">White</button>
+                    <button type="button" class="style-pill" data-val="sepia">Sepia</button>
+                    <button type="button" class="style-pill" data-val="night">Night</button>
+                  </div>
+                </div>
+
+                <div class="style-group">
+                  <span class="style-label">Typeface</span>
+                  <div class="style-pills" data-pref="type">
+                    <button type="button" class="style-pill" data-val="classic">Classical</button>
+                    <button type="button" class="style-pill" data-val="modern">Modern</button>
+                    <button type="button" class="style-pill" data-val="sans">Swiss Sans</button>
+                  </div>
+                </div>
+
+                <div class="style-group">
+                  <span class="style-label">Column Measure</span>
+                  <div class="style-pills" data-pref="measure">
+                    <button type="button" class="style-pill" data-val="compact">Compact</button>
+                    <button type="button" class="style-pill" data-val="default">Editorial</button>
+                    <button type="button" class="style-pill" data-val="wide">Wide</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>§ {SITE_TITLE}</span>
+        <span>
+          <a href={withBase('about/')}>Colophon</a> · <a href={withBase('rss.xml')}>RSS</a>
+        </span>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('style-toggle-btn');
+        const panel = document.getElementById('style-panel');
+        if (!btn || !panel) return;
+
+        const defaults = { paper: 'paper', type: 'classic', measure: 'default' };
+        const root = document.documentElement;
+
+        function getPref(key) {
+          try {
+            return localStorage.getItem(`ed-${key}`) || defaults[key];
+          } catch {
+            return defaults[key];
+          }
+        }
+
+        function setPref(key, val) {
+          if (val === defaults[key]) {
+            delete root.dataset[key];
+          } else {
+            root.dataset[key] = val;
+          }
+          try {
+            localStorage.setItem(`ed-${key}`, val);
+          } catch {}
+          syncButtons();
+        }
+
+        function syncButtons() {
+          panel.querySelectorAll('.style-pills').forEach((group) => {
+            const key = group.getAttribute('data-pref');
+            const active = getPref(key);
+            group.querySelectorAll('.style-pill').forEach((pill) => {
+              pill.classList.toggle('is-active', pill.getAttribute('data-val') === active);
+            });
+          });
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = panel.hasAttribute('hidden');
+          if (open) {
+            panel.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            panel.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        panel.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof HTMLElement)) return;
+          const pill = target.closest('.style-pill');
+          if (!pill) return;
+          const group = pill.closest('.style-pills');
+          const key = group?.getAttribute('data-pref');
+          const val = pill.getAttribute('data-val');
+          if (key && val) setPref(key, val);
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!panel.hasAttribute('hidden') && !panel.contains(e.target) && e.target !== btn) {
+            panel.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        syncButtons();
+      })();
+    </script>
+  </body>
+</html>

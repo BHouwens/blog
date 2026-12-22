@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, toRoman, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft && Boolean(data.seriesSlug));
+  const seriesMap = new Map<string, { title: string; posts: typeof posts }>();
+
+  for (const post of posts) {
+    const slug = post.data.seriesSlug!;
+    if (!seriesMap.has(slug)) {
+      seriesMap.set(slug, { title: post.data.series || slug, posts: [] });
+    }
+    seriesMap.get(slug)!.posts.push(post);
+  }
+
+  return Array.from(seriesMap.entries()).map(([slug, entry]) => ({
+    params: { series: slug },
+    props: {
+      seriesTitle: entry.title,
+      posts: entry.posts.sort((a, b) => (a.data.issue ?? 0) - (b.data.issue ?? 0)),
+    },
+  }));
+}
+
+const { seriesTitle, posts } = Astro.props;
+---
+
+<BaseLayout title={seriesTitle} currentPath="series">
+  <section class="front-intro">
+    <p class="kicker">Serialized Publication</p>
+    <h1>{seriesTitle}</h1>
+    <p>
+      Published in self-contained installments. Each issue explores one structural idea about how
+      financial markets behave, why most attractive stories fail on contact with reality, and how
+      one person can run a disciplined systematic desk.
+    </p>
+  </section>
+
+  <h2 class="section-heading">Table of Contents</h2>
+  <ol class="post-list">
+    {
+      posts.map((post) => {
+        const issueTag =
+          post.data.issueLabel || (post.data.issue ? `Issue ${toRoman(post.data.issue)}` : 'Dispatch');
+        return (
+          <li class="post-item">
+            <div class="post-meta-row">
+              <span class="issue-badge">{issueTag}</span>
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            </div>
+            <h3 class="post-item-title">
+              <a href={withBase(`posts/${post.id}/`)}>{post.data.title}</a>
+            </h3>
+            {post.data.subtitle && <p class="post-item-subtitle">{post.data.subtitle}</p>}
+          </li>
+        );
+      })
+    }
+  </ol>
+</BaseLayout>

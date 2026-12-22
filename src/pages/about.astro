@@ -1,14 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEFAULT_ENGRAVING, withBase } from '../lib/site';
+
+const printerUrl = withBase(DEFAULT_ENGRAVING.file);
 ---
 
 <BaseLayout title="About" currentPath="about">
-  <header class="about-crest">
-    <h1><span class="rubric">A</span>bout <span class="rubric">M</span>e</h1>
-    <p class="article-subtitle">
-      Personal notes on defense, financial market structure, and local AI.
-    </p>
-  </header>
+  <div class="article-hero-grid">
+    <header class="about-crest">
+      <h1><span class="rubric">A</span>bout <span class="rubric">M</span>e</h1>
+      <p class="article-subtitle">
+        Personal notes on defense, financial market structure, and local AI.
+      </p>
+    </header>
+
+    <figure class="article-margin-plate" aria-label={DEFAULT_ENGRAVING.title}>
+      <div
+        class="woodcut-plate"
+        style={`aspect-ratio: ${DEFAULT_ENGRAVING.ratio}; -webkit-mask-image: url(${printerUrl}); mask-image: url(${printerUrl});`}
+        aria-hidden="true"
+      />
+      <figcaption class="sidebar-plate-caption">{DEFAULT_ENGRAVING.caption}</figcaption>
+    </figure>
+  </div>
 
   <div class="editorial-body has-dropcap">
     <p>
@@ -28,9 +42,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>A Small Note on the Site</h2>
     <p>
       Display headings are set in 17th-century Oxford Fell Types paired with modern sans-serif
-      prose and Tufte-style margin notes. On desktop, footnotes float in the right margin; on
-      mobile, tap any numbered bubble to open the note inline. Use <strong>Aa · Paper</strong>
-      above to adjust paper tone, body text, or column width.
+      prose and Tufte-style margin notes. Woodcut illustrations are drawn from Jost Amman&rsquo;s
+      <em>Das St&auml;ndebuch</em> (Frankfurt, 1568). On desktop, footnotes float in the right
+      margin; on mobile, tap any numbered bubble to open the note inline. Use
+      <strong>Aa · Paper</strong> above to adjust paper tone, body text, or column width.
     </p>
 
     <p>

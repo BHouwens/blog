@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, TOPIC_LIST, TOPICS, toRoman, withBase } from '../lib/site';
+import { DEFAULT_ENGRAVING, formatDate, TOPIC_LIST, TOPICS, toRoman, withBase } from '../lib/site';
 
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -33,6 +33,24 @@ const activeSeries = Array.from(seriesMap.values());
 function formatShortDate(date: Date): string {
   return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 }
+
+const plateMap = {
+  all: {
+    url: withBase(DEFAULT_ENGRAVING.file),
+    caption: DEFAULT_ENGRAVING.caption,
+    ratio: DEFAULT_ENGRAVING.ratio,
+  },
+  ...Object.fromEntries(
+    TOPIC_LIST.map((t) => [
+      t.slug,
+      {
+        url: withBase(t.engraving.file),
+        caption: t.engraving.caption,
+        ratio: t.engraving.ratio,
+      },
+    ])
+  ),
+};
 ---
 
 <BaseLayout currentPath="home">
@@ -103,6 +121,18 @@ function formatShortDate(date: Date): string {
     </section>
 
     <aside class="archive-sidebar" aria-label="Archive">
+      <figure class="sidebar-plate" id="sidebar-plate">
+        <div
+          class="woodcut-plate"
+          id="sidebar-plate-art"
+          style={`aspect-ratio: ${plateMap.all.ratio}; -webkit-mask-image: url(${plateMap.all.url}); mask-image: url(${plateMap.all.url});`}
+          aria-hidden="true"
+        />
+        <figcaption class="sidebar-plate-caption" id="sidebar-plate-caption">
+          {plateMap.all.caption}
+        </figcaption>
+      </figure>
+
       <h2 class="archive-heading">Archive</h2>
 
       {
@@ -143,11 +173,13 @@ function formatShortDate(date: Date): string {
     </aside>
   </div>
 
-  <script is:inline>
+  <script is:inline define:vars={{ plateMap }}>
     (() => {
       const pills = Array.from(document.querySelectorAll('.filter-pill'));
       const items = Array.from(document.querySelectorAll('#article-list > .post-item'));
       const emptyEl = document.getElementById('filter-empty');
+      const plateArt = document.getElementById('sidebar-plate-art');
+      const plateCaption = document.getElementById('sidebar-plate-caption');
       if (!pills.length) return;
 
       const validTopics = new Set(pills.map((p) => p.getAttribute('data-filter')));
@@ -170,6 +202,16 @@ function formatShortDate(date: Date): string {
 
         if (emptyEl) {
           emptyEl.hidden = visibleCount > 0;
+        }
+
+        const plate = plateMap[active] || plateMap.all;
+        if (plateArt && plate) {
+          plateArt.style.aspectRatio = plate.ratio;
+          plateArt.style.webkitMaskImage = `url(${plate.url})`;
+          plateArt.style.maskImage = `url(${plate.url})`;
+        }
+        if (plateCaption && plate) {
+          plateCaption.textContent = plate.caption;
         }
 
         if (pushUrl) {

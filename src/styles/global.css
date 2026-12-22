@@ -473,6 +473,69 @@ a:hover {
   border-top: 1px solid var(--rule);
 }
 
+/* ---------- 1568 Woodcut Plates (CSS mask inherits ink across themes) ---------- */
+
+.sidebar-plate {
+  margin: 0 0 1.75rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.woodcut-plate {
+  width: 100%;
+  max-width: 168px;
+  background-color: var(--ink);
+  opacity: 0.86;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  transition: opacity 180ms ease;
+}
+
+.woodcut-plate:hover {
+  opacity: 1;
+}
+
+.sidebar-plate-caption {
+  margin-top: 0.55rem;
+  font-family: var(--font-display-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-subtle);
+}
+
+.article-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.article-margin-plate {
+  display: none;
+  margin: 0;
+}
+
+@media (min-width: 1080px) {
+  .article-hero-grid {
+    grid-template-columns: minmax(0, var(--measure)) var(--sidenote-width);
+    column-gap: var(--sidenote-gap);
+  }
+
+  .article-margin-plate {
+    display: block;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .article-margin-plate .woodcut-plate {
+    max-width: 152px;
+  }
+}
+
 .empty-desk {
   max-width: var(--measure);
   color: var(--ink-muted);

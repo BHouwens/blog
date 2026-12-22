@@ -5,12 +5,27 @@ export const SITE_DESCRIPTION =
 
 export type TopicSlug = 'defense' | 'finance' | 'local-ai';
 
+export interface EngravingMeta {
+  file: string;
+  title: string;
+  caption: string;
+  ratio: string;
+}
+
 export interface TopicMeta {
   slug: TopicSlug;
   label: string;
   tagline: string;
   description: string;
+  engraving: EngravingMeta;
 }
+
+export const DEFAULT_ENGRAVING: EngravingMeta = {
+  file: 'engravings/printer-1568.png',
+  title: 'Der Buchdrucker (The Printer, 1568)',
+  caption: 'Der Buchdrucker · Jost Amman, 1568',
+  ratio: '560 / 658',
+};
 
 export const TOPICS: Record<TopicSlug, TopicMeta> = {
   defense: {
@@ -19,6 +34,12 @@ export const TOPICS: Record<TopicSlug, TopicMeta> = {
     tagline: 'Hardware, industrial base & modern deterrence',
     description:
       'Notes on defense technology, procurement economics, autonomous systems, and how industrial reality shapes modern deterrence.',
+    engraving: {
+      file: 'engravings/ordnance-1568.png',
+      title: 'Der Zeugmeister (Master of Ordnance, 1568)',
+      caption: 'Der Zeugmeister · Jost Amman, 1568',
+      ratio: '560 / 742',
+    },
   },
   finance: {
     slug: 'finance',
@@ -26,6 +47,12 @@ export const TOPICS: Record<TopicSlug, TopicMeta> = {
     tagline: 'Market structure, frictions & the 1-Man Hedge Fund serial',
     description:
       'Dispatches on how global markets actually behave under friction, why most compelling stories fail, and the craft of running a one-person systematic desk.',
+    engraving: {
+      file: 'engravings/mintmaster-1568.png',
+      title: 'Der Münzmeister (The Mintmaster, 1568)',
+      caption: 'Der Münzmeister · Jost Amman, 1568',
+      ratio: '449 / 592',
+    },
   },
   'local-ai': {
     slug: 'local-ai',
@@ -33,6 +60,12 @@ export const TOPICS: Record<TopicSlug, TopicMeta> = {
     tagline: 'On-device models, sovereign tooling & practical inference',
     description:
       'Field reports on running capable AI locally — hardware economics, open weights, agentic workflows, and keeping critical workflows private and owned.',
+    engraving: {
+      file: 'engravings/clockmaker-1568.png',
+      title: 'Der Uhrmacher (The Clockmaker, 1568)',
+      caption: 'Der Uhrmacher · Jost Amman, 1568',
+      ratio: '444 / 599',
+    },
   },
 };
 

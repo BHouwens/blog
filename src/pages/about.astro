@@ -1,38 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+
+const astrolabeMask = `url(${withBase('ornaments/astrolabe.svg')})`;
+const fleuronMask = `url(${withBase('ornaments/fleuron.svg')})`;
 ---
 
-<BaseLayout title="Colophon" currentPath="about">
-  <header class="article-header">
-    <p class="kicker">Colophon &amp; Editorial Note</p>
-    <h1 class="article-title">About Field Notes</h1>
+<BaseLayout title="About" currentPath="about">
+  <header class="about-crest">
+    <span
+      class="woodcut-mark about-emblem"
+      style={`-webkit-mask-image: ${astrolabeMask}; mask-image: ${astrolabeMask};`}
+      aria-hidden="true"
+    />
+    <h1><span class="rubric">A</span>bout <span class="rubric">M</span>e</h1>
+    <div
+      class="fleuron-divider"
+      style={`-webkit-mask-image: ${fleuronMask}; mask-image: ${fleuronMask}; margin: 0.75rem auto 1rem;`}
+      aria-hidden="true"
+    />
     <p class="article-subtitle">
-      Independent essays and serialized dispatches across Defense, Finance, and Local AI.
+      Personal notes on defense, financial market structure, and local AI.
     </p>
   </header>
 
-  <div class="editorial-body">
+  <div class="editorial-body has-dropcap">
     <p>
-      <strong>Field Notes</strong> is a personal editorial notebook organized around three desks:
-      <strong>Defense</strong> (hardware, industrial reality, and deterrence),
-      <strong>Finance</strong> (market structure, frictions, and serialized notes from building a
-      one-person systematic desk), and <strong>Local AI</strong> (sovereign, on-device models and
-      practical inference).
+      Welcome — this is my personal notebook on the internet. I write here to think out loud about
+      three things I spend a lot of time building and studying: <strong>defense</strong>,
+      <strong>finance</strong> (including an ongoing serial on building a one-person systematic
+      trading desk), and <strong>local AI</strong>.
     </p>
 
-    <h2>A Note on Design</h2>
     <p>
-      The typography draws from classical print magazines and Edward Tufte&rsquo;s margin notes.
-      Standard Markdown footnotes appear automatically in the right margin on desktop and expand
-      inline when tapped on mobile. Use the <strong>Aa · Paper</strong> menu in the header to
-      adjust paper tone, typeface, and column measure at any time.
+      <em>Replace this paragraph with your own bio, what you&rsquo;re working on, and how readers
+      can reach you (email, GitHub, X, etc.).</em>
     </p>
 
-    <h2>Disclaimer</h2>
+    <hr />
+
+    <h2>A Small Note on the Site</h2>
     <p>
-      Everything published here is personal writing for educational and intellectual discussion
-      only. Nothing on this site is investment advice, a solicitation, or an offer to manage
-      outside capital.
+      Set in 17th-century Oxford Fell Types with Edward Tufte&ndash;style margin notes. On a wide
+      screen, footnotes live in the right margin next to the sentence that references them; on
+      mobile, tap any red number to open the note inline. You can switch paper tones or typefaces
+      anytime from the <strong>Aa · Paper</strong> menu above.
+    </p>
+
+    <p>
+      Nothing written here is financial or professional advice — just personal notes and
+      observations.
     </p>
   </div>
 </BaseLayout>

@@ -1,116 +1,121 @@
 /* ==========================================================================
-   ADJUSTABLE EDITORIAL DESIGN SYSTEM
+   ADJUSTABLE MANUSCRIPT / EDITORIAL DESIGN SYSTEM
    --------------------------------------------------------------------------
-   Edit the custom properties in :root below to permanently tune the look,
-   typography, palette, margins, and Tufte sidenote geometry of the entire
-   publication.
+   Inspired by 17th-century Oxford Fell Types, illuminated rubrication,
+   woodcut engravings, and Edward Tufte's margin typography.
 
-   Readers can also test alternate presets live via the subtle "Type & Paper"
-   control in the site masthead (saved to localStorage).
+   Edit :root variables below to change defaults permanently, or use the
+   "Aa · Paper" control in the header to test presets live.
    ========================================================================== */
 
 :root {
-  /* --- Typography Presets (default: Strand / Classical Serif) --- */
-  --font-display: 'Newsreader', 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* --- Typography Presets (default: Fell / Illuminated Manuscript) --- */
+  --font-display: 'IM Fell English SC', 'IM Fell English', Georgia, 'Times New Roman', serif;
+  --font-body: 'IM Fell English', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sc: 'IM Fell English SC', Georgia, serif;
+  --font-ui: 'IM Fell English SC', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* --- Core Type Scale & Rhythm --- */
-  --text-base: 1.1875rem;       /* ~19px editorial body */
-  --leading-body: 1.68;
-  --text-sidenote: 0.875rem;    /* ~14px margin notes */
-  --leading-sidenote: 1.52;
+  --text-base: 1.22rem;         /* ~19.5px generous book face */
+  --leading-body: 1.64;
+  --text-sidenote: 0.92rem;     /* ~14.7px margin glosses */
+  --leading-sidenote: 1.48;
 
   /* --- Layout & Tufte Margin Geometry --- */
-  --page-max-width: 1120px;     /* Total canvas including right sidenote gutter */
-  --measure: 640px;             /* Ideal ~65-72 character editorial column */
-  --sidenote-width: 280px;      /* Right margin column width on desktop */
-  --sidenote-gap: 48px;         /* Breathing room between prose and sidenotes */
+  --page-max-width: 1120px;
+  --measure: 630px;
+  --sidenote-width: 280px;
+  --sidenote-gap: 48px;
   --content-pad-x: clamp(1.25rem, 4vw, 3rem);
 
-  /* --- Default Palette: "Strand Paper" (warm archival newsprint) --- */
-  --bg: #faf7f0;
-  --bg-elevated: #f3eee3;
-  --bg-callout: #f2ece0;
-  --ink: #1d1a16;
-  --ink-muted: #5e574d;
-  --ink-subtle: #887f72;
-  --rule: #ddd4c3;
-  --rule-strong: #bfb39e;
-  --accent: #8c2f24;            /* Editorial oxblood / vermilion ink */
-  --accent-soft: rgba(140, 47, 36, 0.1);
-  --selection-bg: #ebe1cc;
+  /* --- Default Palette: "Parchment" (warm rag paper + iron-gall ink + vermilion rubric) --- */
+  --bg: #f4efe4;
+  --bg-elevated: #ece5d5;
+  --bg-callout: #ebe3d2;
+  --ink: #1d1b18;
+  --ink-muted: #5a5347;
+  --ink-subtle: #786f62;
+  --rule: #d9cfb9;
+  --rule-strong: #b9aa8f;
+  --accent: #9e2a1f;            /* Illuminated manuscript vermilion rubrication */
+  --accent-soft: rgba(158, 42, 31, 0.1);
+  --selection-bg: #e6dac2;
 
-  /* --- Editorial Flourishes (toggle easily) --- */
-  --dropcap-display: block;     /* Change to `none` to disable opening drop caps */
-  --radius: 3px;
+  /* --- Manuscript Flourishes --- */
+  --dropcap-display: flex;      /* Set to `none` to turn off illuminated initials */
+  --radius: 2px;
 }
 
-/* --- Palette Preset: Crisp Gallery White --- */
+/* --- Palette Preset: Crisp Rag White --- */
 :root[data-paper='white'] {
-  --bg: #ffffff;
-  --bg-elevated: #f7f7f5;
-  --bg-callout: #f5f5f2;
-  --ink: #161616;
-  --ink-muted: #555550;
-  --ink-subtle: #82827a;
-  --rule: #e4e4df;
-  --rule-strong: #c4c4bc;
-  --accent: #1d4d3e;            /* Deep British racing / forest ink */
-  --accent-soft: rgba(29, 77, 62, 0.09);
-  --selection-bg: #e2ece8;
+  --bg: #fcfbf8;
+  --bg-elevated: #f4f2ec;
+  --bg-callout: #f2f0ea;
+  --ink: #191816;
+  --ink-muted: #56524b;
+  --ink-subtle: #7a746a;
+  --rule: #e2ddd2;
+  --rule-strong: #c2b9a8;
+  --accent: #9e2a1f;
+  --accent-soft: rgba(158, 42, 31, 0.09);
+  --selection-bg: #ebe4d5;
 }
 
-/* --- Palette Preset: Archival Sepia --- */
+/* --- Palette Preset: Aged Vellum / Sepia --- */
 :root[data-paper='sepia'] {
-  --bg: #f3ebd9;
-  --bg-elevated: #eae0c9;
-  --bg-callout: #e7dcc4;
-  --ink: #241d15;
-  --ink-muted: #615342;
-  --ink-subtle: #877763;
-  --rule: #d5c7ab;
-  --rule-strong: #b6a382;
-  --accent: #7a311d;
-  --accent-soft: rgba(122, 49, 29, 0.11);
-  --selection-bg: #dfd0b1;
+  --bg: #ede3cd;
+  --bg-elevated: #e3d6ba;
+  --bg-callout: #e1d4b7;
+  --ink: #221b13;
+  --ink-muted: #5e503d;
+  --ink-subtle: #7c6b54;
+  --rule: #cbbba0;
+  --rule-strong: #a99574;
+  --accent: #8b2318;
+  --accent-soft: rgba(139, 35, 24, 0.11);
+  --selection-bg: #d9c7a4;
 }
 
-/* --- Palette Preset: Late-Night Ink --- */
+/* --- Palette Preset: Candlelight Night --- */
 :root[data-paper='night'] {
-  --bg: #161513;
-  --bg-elevated: #1f1d1a;
-  --bg-callout: #23201c;
-  --ink: #ebe5d9;
-  --ink-muted: #b0a798;
-  --ink-subtle: #7f776a;
-  --rule: #312d27;
-  --rule-strong: #4a443b;
-  --accent: #d97757;
-  --accent-soft: rgba(217, 119, 87, 0.14);
-  --selection-bg: #3b3228;
+  --bg: #171512;
+  --bg-elevated: #211e1a;
+  --bg-callout: #25211c;
+  --ink: #ece4d4;
+  --ink-muted: #b4a997;
+  --ink-subtle: #857b6b;
+  --rule: #332e27;
+  --rule-strong: #4d453a;
+  --accent: #d45d4a;
+  --accent-soft: rgba(212, 93, 74, 0.14);
+  --selection-bg: #3b3127;
 }
 
-/* --- Typography Preset: Modern Editorial (Source Serif + Inter) --- */
+/* --- Typography Preset: Modern Book (Newsreader) --- */
 :root[data-type='modern'] {
-  --font-display: 'Source Serif 4', Georgia, serif;
-  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-base: 1.15rem;
+  --leading-body: 1.68;
 }
 
-/* --- Typography Preset: Swiss Sans --- */
+/* --- Typography Preset: Clean Sans (Inter) --- */
 :root[data-type='sans'] {
-  --font-display: 'Newsreader', Georgia, serif;
+  --font-display: 'IM Fell English SC', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --text-base: 1.0625rem;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-base: 1.04rem;
   --leading-body: 1.72;
 }
 
-/* --- Comfortable / Wide Measure Toggle --- */
+/* --- Measure Presets --- */
 :root[data-measure='compact'] {
-  --measure: 580px;
+  --measure: 570px;
 }
 
 :root[data-measure='wide'] {
-  --measure: 700px;
+  --measure: 690px;
 }

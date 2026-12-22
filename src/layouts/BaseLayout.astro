@@ -16,6 +16,10 @@ const {
 } = Astro.props;
 
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE}`;
+const astrolabeMask = `url(${withBase('ornaments/astrolabe.svg')})`;
+
+// Rubricates the opening letter of each word in the masthead title (à la libertyh.com)
+const titleWords = SITE_TITLE.split(/\s+/);
 ---
 
 <!doctype html>
@@ -28,15 +32,15 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={withBase('rss.xml')} />
 
-    <!-- Editorial Google Fonts (Newsreader + Source Serif 4 + Inter + JetBrains Mono) -->
+    <!-- 17th-century Oxford Fell Types + modern/sans reading alternatives -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Apply saved reading preferences before first paint to prevent flash -->
+    <!-- Apply saved reading preferences before first paint -->
     <script is:inline>
       (() => {
         try {
@@ -45,7 +49,7 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
           const type = localStorage.getItem('ed-type');
           const measure = localStorage.getItem('ed-measure');
           if (paper && paper !== 'paper') root.dataset.paper = paper;
-          if (type && type !== 'classic') root.dataset.type = type;
+          if (type && type !== 'fell') root.dataset.type = type;
           if (measure && measure !== 'default') root.dataset.measure = measure;
         } catch {}
       })();
@@ -57,13 +61,30 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
       <header class="masthead">
         <div class="masthead-inner">
           <a href={withBase('')} class="masthead-brand">
-            <span class="masthead-title">{SITE_TITLE}</span>
-            <span class="masthead-tagline">{SITE_TAGLINE}</span>
+            <span
+              class="woodcut-mark masthead-emblem"
+              style={`-webkit-mask-image: ${astrolabeMask}; mask-image: ${astrolabeMask};`}
+              aria-hidden="true"
+            />
+            <span class="masthead-wordmark">
+              <span class="masthead-title">
+                {
+                  titleWords.map((word, idx) => (
+                    <>
+                      <span class="rubric">{word[0]}</span>
+                      {word.slice(1)}
+                      {idx < titleWords.length - 1 ? ' ' : ''}
+                    </>
+                  ))
+                }
+              </span>
+              <span class="masthead-tagline">{SITE_TAGLINE}</span>
+            </span>
           </a>
 
           <nav class="masthead-nav" aria-label="Primary">
             <a href={withBase('')} aria-current={currentPath === 'home' ? 'page' : undefined}>Writing</a>
-            <a href={withBase('about/')} aria-current={currentPath === 'about' ? 'page' : undefined}>Colophon</a>
+            <a href={withBase('about/')} aria-current={currentPath === 'about' ? 'page' : undefined}>About</a>
             <a href={withBase('rss.xml')}>RSS</a>
 
             <div class="style-drawer">
@@ -81,9 +102,9 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
                 <div class="style-group">
                   <span class="style-label">Paper &amp; Ink</span>
                   <div class="style-pills" data-pref="paper">
-                    <button type="button" class="style-pill" data-val="paper">Strand</button>
+                    <button type="button" class="style-pill" data-val="paper">Parchment</button>
                     <button type="button" class="style-pill" data-val="white">White</button>
-                    <button type="button" class="style-pill" data-val="sepia">Sepia</button>
+                    <button type="button" class="style-pill" data-val="sepia">Vellum</button>
                     <button type="button" class="style-pill" data-val="night">Night</button>
                   </div>
                 </div>
@@ -91,9 +112,9 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
                 <div class="style-group">
                   <span class="style-label">Typeface</span>
                   <div class="style-pills" data-pref="type">
-                    <button type="button" class="style-pill" data-val="classic">Classical</button>
-                    <button type="button" class="style-pill" data-val="modern">Modern</button>
-                    <button type="button" class="style-pill" data-val="sans">Swiss Sans</button>
+                    <button type="button" class="style-pill" data-val="fell">Fell</button>
+                    <button type="button" class="style-pill" data-val="modern">Newsreader</button>
+                    <button type="button" class="style-pill" data-val="sans">Sans</button>
                   </div>
                 </div>
 
@@ -101,7 +122,7 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
                   <span class="style-label">Column Measure</span>
                   <div class="style-pills" data-pref="measure">
                     <button type="button" class="style-pill" data-val="compact">Compact</button>
-                    <button type="button" class="style-pill" data-val="default">Editorial</button>
+                    <button type="button" class="style-pill" data-val="default">Book</button>
                     <button type="button" class="style-pill" data-val="wide">Wide</button>
                   </div>
                 </div>
@@ -116,9 +137,9 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
       </main>
 
       <footer class="site-footer">
-        <span>§ {SITE_TITLE}</span>
+        <span>❦ {SITE_TITLE}</span>
         <span>
-          <a href={withBase('about/')}>Colophon</a> · <a href={withBase('rss.xml')}>RSS</a>
+          <a href={withBase('about/')}>About</a> · <a href={withBase('rss.xml')}>RSS</a>
         </span>
       </footer>
     </div>
@@ -129,7 +150,7 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
         const panel = document.getElementById('style-panel');
         if (!btn || !panel) return;
 
-        const defaults = { paper: 'paper', type: 'classic', measure: 'default' };
+        const defaults = { paper: 'paper', type: 'fell', measure: 'default' };
         const root = document.documentElement;
 
         function getPref(key) {

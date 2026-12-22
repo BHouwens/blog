@@ -1,7 +1,7 @@
 export const SITE_TITLE = 'Field Notes';
-export const SITE_TAGLINE = 'Defense · Finance · Local AI';
+export const SITE_TAGLINE = 'Defense, Finance & Local AI';
 export const SITE_DESCRIPTION =
-  'Independent essays and serialized dispatches across defense, financial market structure, and local AI systems.';
+  'Personal essays and notes on defense, financial market structure, and local AI.';
 
 export type TopicSlug = 'defense' | 'finance' | 'local-ai';
 

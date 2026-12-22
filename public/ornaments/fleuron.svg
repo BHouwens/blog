@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <!-- Classical Renaissance printer's fleuron / Aldus leaf ornament -->
+  <path
+    d="M32 42 C32 30, 22 25, 16 17 C12 12, 16 5, 23 7 C28 8.5, 31 14, 32 20 C33 14, 36 8.5, 41 7 C48 5, 52 12, 48 17 C42 25, 32 30, 32 42 Z"
+    fill="#000"
+  />
+  <path
+    d="M32 34 C28 38, 22 41, 14 39 M32 34 C36 38, 42 41, 50 39"
+    stroke="#000"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <circle cx="12" cy="38" r="2.2" fill="#000" />
+  <circle cx="52" cy="38" r="2.2" fill="#000" />
+  <circle cx="32" cy="44" r="2" fill="#000" />
+</svg>

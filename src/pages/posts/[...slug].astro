@@ -42,7 +42,7 @@ if (post.data.seriesSlug) {
   <article>
     <header class="article-header">
       <div class="article-crumbs">
-        <a class="topic-pill" href={withBase(`topics/${topicMeta.slug}/`)}>{topicMeta.label}</a>
+        <a class="topic-pill" href={withBase(`?topic=${topicMeta.slug}`)}>{topicMeta.label}</a>
         {
           post.data.series && post.data.seriesSlug && (
             <a class="article-series-crumb" href={withBase(`series/${post.data.seriesSlug}/`)}>

@@ -7,82 +7,200 @@ const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-const serialPosts = allPosts
-  .filter((p) => p.data.seriesSlug === 'building-a-1-man-hedge-fund')
-  .sort((a, b) => (a.data.issue ?? 0) - (b.data.issue ?? 0));
+// Group archive entries by year (descending)
+const archiveByYear = new Map<number, typeof allPosts>();
+for (const post of allPosts) {
+  const yr = post.data.pubDate.getFullYear();
+  if (!archiveByYear.has(yr)) archiveByYear.set(yr, []);
+  archiveByYear.get(yr)!.push(post);
+}
+const archiveYears = Array.from(archiveByYear.entries()).sort((a, b) => b[0] - a[0]);
 
-const countsByTopic = Object.fromEntries(
-  TOPIC_LIST.map((t) => [t.slug, allPosts.filter((p) => p.data.topic === t.slug).length])
-);
+// Distinct active series for the sidebar
+const seriesMap = new Map<string, { title: string; slug: string; count: number }>();
+for (const post of allPosts) {
+  if (post.data.series && post.data.seriesSlug) {
+    const prev = seriesMap.get(post.data.seriesSlug);
+    seriesMap.set(post.data.seriesSlug, {
+      title: post.data.series,
+      slug: post.data.seriesSlug,
+      count: (prev?.count ?? 0) + 1,
+    });
+  }
+}
+const activeSeries = Array.from(seriesMap.values());
+
+function formatShortDate(date: Date): string {
+  return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+}
 ---
 
 <BaseLayout currentPath="home">
-  <section class="front-intro">
-    <p class="kicker">Independent Essays &amp; Serialized Dispatches</p>
-    <h1>Field notes on defense, financial markets, and local AI.</h1>
-    <p>
-      Long-form notebooks on systems that meet reality: modern defense and industrial capacity,
-      building a one-person systematic trading desk, and running sovereign AI on your own silicon.
-    </p>
-  </section>
+  <div class="editorial-home-grid">
+    <section class="home-stream" aria-label="Articles">
+      <div class="filter-bar" role="tablist" aria-label="Filter by topic">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          data-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          All
+        </button>
+        {
+          TOPIC_LIST.map((topic) => (
+            <button
+              type="button"
+              class="filter-pill"
+              data-filter={topic.slug}
+              role="tab"
+              aria-selected="false"
+            >
+              {topic.label}
+            </button>
+          ))
+        }
+      </div>
 
-  <section class="desks-grid" aria-label="Topics">
-    {
-      TOPIC_LIST.map((topic) => (
-        <a class="desk-card" href={withBase(`topics/${topic.slug}/`)}>
-          <span class="desk-card-kicker">
-            {countsByTopic[topic.slug]} {countsByTopic[topic.slug] === 1 ? 'dispatch' : 'dispatches'}
-          </span>
-          <span class="desk-card-title">{topic.label}</span>
-          <span class="desk-card-desc">{topic.tagline}</span>
-        </a>
-      ))
-    }
-  </section>
+      <ol class="post-list" id="article-list">
+        {
+          allPosts.map((post) => {
+            const topicMeta = TOPICS[post.data.topic];
+            const issueTag =
+              post.data.issueLabel ||
+              (post.data.issue ? `Issue ${toRoman(post.data.issue)}` : null);
+            return (
+              <li class="post-item" data-topic={post.data.topic}>
+                <div class="post-meta-row">
+                  <button
+                    type="button"
+                    class="topic-pill"
+                    data-filter-jump={topicMeta.slug}
+                    title={`Filter by ${topicMeta.label}`}
+                  >
+                    {topicMeta.label}
+                  </button>
+                  {issueTag && <span class="issue-badge">{issueTag}</span>}
+                  {post.data.series && <span>{post.data.series}</span>}
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                </div>
+                <h2 class="post-item-title">
+                  <a href={withBase(`posts/${post.id}/`)}>{post.data.title}</a>
+                </h2>
+                {post.data.subtitle && <p class="post-item-subtitle">{post.data.subtitle}</p>}
+              </li>
+            );
+          })
+        }
+      </ol>
 
-  {
-    serialPosts.length > 0 && (
-      <section class="series-banner">
-        <p class="kicker">
-          Featured Serial · Finance · {serialPosts.length}{' '}
-          {serialPosts.length === 1 ? 'Issue' : 'Issues'} Published
-        </p>
-        <h2>Building a 1-Man Hedge Fund</h2>
-        <p>
-          No outside investors, no Manhattan glass tower, and no billion-dollar size curse — a
-          five-part field log on what survives after testing hundreds of hypotheses.
-        </p>
-        <a class="series-link" href={withBase('series/building-a-1-man-hedge-fund/')}>
-          Read the serial table of contents →
-        </a>
-      </section>
-    )
-  }
+      <p class="empty-desk" id="filter-empty" hidden>
+        No dispatches published under this topic yet.
+      </p>
+    </section>
 
-  <h2 class="section-heading">Latest Dispatches</h2>
-  <ol class="post-list">
-    {
-      allPosts.map((post) => {
-        const topicMeta = TOPICS[post.data.topic];
-        const issueTag =
-          post.data.issueLabel || (post.data.issue ? `Issue ${toRoman(post.data.issue)}` : null);
-        return (
-          <li class="post-item">
-            <div class="post-meta-row">
-              <a class="topic-pill" href={withBase(`topics/${topicMeta.slug}/`)}>
-                {topicMeta.label}
-              </a>
-              {issueTag && <span class="issue-badge">{issueTag}</span>}
-              {post.data.series && <span>{post.data.series}</span>}
-              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-            </div>
-            <h3 class="post-item-title">
-              <a href={withBase(`posts/${post.id}/`)}>{post.data.title}</a>
-            </h3>
-            {post.data.subtitle && <p class="post-item-subtitle">{post.data.subtitle}</p>}
-          </li>
-        );
-      })
-    }
-  </ol>
+    <aside class="archive-sidebar" aria-label="Archive">
+      <h2 class="archive-heading">Archive</h2>
+
+      {
+        archiveYears.map(([year, posts]) => (
+          <div class="archive-year-group">
+            <h3 class="archive-year">{year}</h3>
+            <ul class="archive-list">
+              {posts.map((post) => (
+                <li data-topic={post.data.topic}>
+                  <a href={withBase(`posts/${post.id}/`)} class="archive-link">
+                    <span class="archive-date">{formatShortDate(post.data.pubDate)}</span>
+                    <span class="archive-title">{post.data.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      {
+        activeSeries.length > 0 && (
+          <div class="archive-series-block">
+            <h2 class="archive-heading">Serials</h2>
+            <ul class="archive-list">
+              {activeSeries.map((s) => (
+                <li>
+                  <a href={withBase(`series/${s.slug}/`)} class="archive-link">
+                    <span class="archive-title">{s.title}</span>
+                    <span class="archive-count">{s.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </aside>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const pills = Array.from(document.querySelectorAll('.filter-pill'));
+      const items = Array.from(document.querySelectorAll('#article-list > .post-item'));
+      const emptyEl = document.getElementById('filter-empty');
+      if (!pills.length) return;
+
+      const validTopics = new Set(pills.map((p) => p.getAttribute('data-filter')));
+
+      function applyFilter(topic, pushUrl = true) {
+        const active = validTopics.has(topic) ? topic : 'all';
+
+        pills.forEach((pill) => {
+          const isMatch = pill.getAttribute('data-filter') === active;
+          pill.classList.toggle('is-active', isMatch);
+          pill.setAttribute('aria-selected', String(isMatch));
+        });
+
+        let visibleCount = 0;
+        items.forEach((item) => {
+          const match = active === 'all' || item.getAttribute('data-topic') === active;
+          item.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+
+        if (emptyEl) {
+          emptyEl.hidden = visibleCount > 0;
+        }
+
+        if (pushUrl) {
+          try {
+            const url = new URL(window.location.href);
+            if (active === 'all') {
+              url.searchParams.delete('topic');
+            } else {
+              url.searchParams.set('topic', active);
+            }
+            window.history.replaceState({}, '', url.toString());
+          } catch {}
+        }
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          applyFilter(pill.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      document.querySelectorAll('[data-filter-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.getAttribute('data-filter-jump') || 'all');
+        });
+      });
+
+      try {
+        const initial = new URLSearchParams(window.location.search).get('topic') || 'all';
+        if (initial !== 'all') applyFilter(initial, false);
+      } catch {}
+    })();
+  </script>
 </BaseLayout>

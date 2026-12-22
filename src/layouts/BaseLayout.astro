@@ -16,9 +16,8 @@ const {
 } = Astro.props;
 
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE}`;
-const astrolabeMask = `url(${withBase('ornaments/astrolabe.svg')})`;
 
-// Rubricates the opening letter of each word in the masthead title (à la libertyh.com)
+// Rubricates the opening letter of each word in the masthead title
 const titleWords = SITE_TITLE.split(/\s+/);
 ---
 
@@ -49,7 +48,7 @@ const titleWords = SITE_TITLE.split(/\s+/);
           const type = localStorage.getItem('ed-type');
           const measure = localStorage.getItem('ed-measure');
           if (paper && paper !== 'paper') root.dataset.paper = paper;
-          if (type && type !== 'fell') root.dataset.type = type;
+          if (type && type !== 'modern-mix') root.dataset.type = type;
           if (measure && measure !== 'default') root.dataset.measure = measure;
         } catch {}
       })();
@@ -61,11 +60,6 @@ const titleWords = SITE_TITLE.split(/\s+/);
       <header class="masthead">
         <div class="masthead-inner">
           <a href={withBase('')} class="masthead-brand">
-            <span
-              class="woodcut-mark masthead-emblem"
-              style={`-webkit-mask-image: ${astrolabeMask}; mask-image: ${astrolabeMask};`}
-              aria-hidden="true"
-            />
             <span class="masthead-wordmark">
               <span class="masthead-title">
                 {
@@ -102,19 +96,19 @@ const titleWords = SITE_TITLE.split(/\s+/);
                 <div class="style-group">
                   <span class="style-label">Paper &amp; Ink</span>
                   <div class="style-pills" data-pref="paper">
-                    <button type="button" class="style-pill" data-val="paper">Parchment</button>
+                    <button type="button" class="style-pill" data-val="paper">Warm White</button>
                     <button type="button" class="style-pill" data-val="white">White</button>
-                    <button type="button" class="style-pill" data-val="sepia">Vellum</button>
+                    <button type="button" class="style-pill" data-val="parchment">Parchment</button>
                     <button type="button" class="style-pill" data-val="night">Night</button>
                   </div>
                 </div>
 
                 <div class="style-group">
-                  <span class="style-label">Typeface</span>
+                  <span class="style-label">Body Text</span>
                   <div class="style-pills" data-pref="type">
+                    <button type="button" class="style-pill" data-val="modern-mix">Sans</button>
+                    <button type="button" class="style-pill" data-val="serif">Newsreader</button>
                     <button type="button" class="style-pill" data-val="fell">Fell</button>
-                    <button type="button" class="style-pill" data-val="modern">Newsreader</button>
-                    <button type="button" class="style-pill" data-val="sans">Sans</button>
                   </div>
                 </div>
 
@@ -150,7 +144,7 @@ const titleWords = SITE_TITLE.split(/\s+/);
         const panel = document.getElementById('style-panel');
         if (!btn || !panel) return;
 
-        const defaults = { paper: 'paper', type: 'fell', measure: 'default' };
+        const defaults = { paper: 'paper', type: 'modern-mix', measure: 'default' };
         const root = document.documentElement;
 
         function getPref(key) {

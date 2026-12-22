@@ -1,27 +1,29 @@
 /* ==========================================================================
-   ADJUSTABLE MANUSCRIPT / EDITORIAL DESIGN SYSTEM
+   ADJUSTABLE DESIGN SYSTEM — MEDIEVAL DISPLAY × MODERN SWISS BODY
    --------------------------------------------------------------------------
-   Inspired by 17th-century Oxford Fell Types, illuminated rubrication,
-   woodcut engravings, and Edward Tufte's margin typography.
-
-   Edit :root variables below to change defaults permanently, or use the
-   "Aa · Paper" control in the header to test presets live.
+   Visual tension:
+   - Headings, masthead, drop caps & epigraphs in 17th-c. Oxford Fell Types
+     with subtle vermilion rubrication & antique engravings.
+   - Body prose, Tufte sidenotes, footnote bubbles & UI controls in crisp
+     modern sans-serif on whisper-warm gallery paper (#faf9f6).
    ========================================================================== */
 
 :root {
-  /* --- Typography Presets (default: Fell / Illuminated Manuscript) --- */
-  --font-display: 'IM Fell English SC', 'IM Fell English', Georgia, 'Times New Roman', serif;
-  --font-body: 'IM Fell English', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  /* --- Default: Fell Display × Crisp Modern Sans Body --- */
+  --font-display: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
+  --font-display-serif: 'IM Fell English', Georgia, serif;
   --font-sc: 'IM Fell English SC', Georgia, serif;
-  --font-ui: 'IM Fell English SC', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sidenote: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* --- Core Type Scale & Rhythm --- */
-  --text-base: 1.22rem;         /* ~19.5px generous book face */
-  --leading-body: 1.64;
-  --text-sidenote: 0.92rem;     /* ~14.7px margin glosses */
-  --leading-sidenote: 1.48;
+  --text-base: 1.03125rem;      /* 16.5px crisp modern sans */
+  --leading-body: 1.72;
+  --tracking-body: -0.008em;
+  --text-sidenote: 0.8125rem;   /* 13px clean sans margin notes */
+  --leading-sidenote: 1.54;
 
   /* --- Layout & Tufte Margin Geometry --- */
   --page-max-width: 1120px;
@@ -30,85 +32,83 @@
   --sidenote-gap: 48px;
   --content-pad-x: clamp(1.25rem, 4vw, 3rem);
 
-  /* --- Default Palette: "Parchment" (warm rag paper + iron-gall ink + vermilion rubric) --- */
-  --bg: #f4efe4;
-  --bg-elevated: #ece5d5;
-  --bg-callout: #ebe3d2;
-  --ink: #1d1b18;
-  --ink-muted: #5a5347;
-  --ink-subtle: #786f62;
-  --rule: #d9cfb9;
-  --rule-strong: #b9aa8f;
-  --accent: #9e2a1f;            /* Illuminated manuscript vermilion rubrication */
-  --accent-soft: rgba(158, 42, 31, 0.1);
-  --selection-bg: #e6dac2;
-
-  /* --- Manuscript Flourishes --- */
-  --dropcap-display: flex;      /* Set to `none` to turn off illuminated initials */
-  --radius: 2px;
-}
-
-/* --- Palette Preset: Crisp Rag White --- */
-:root[data-paper='white'] {
-  --bg: #fcfbf8;
-  --bg-elevated: #f4f2ec;
+  /* --- Default Palette: Whisper-Warm Rag White (very subtle parchment tint) --- */
+  --bg: #faf9f6;
+  --bg-elevated: #f3f1ec;
   --bg-callout: #f2f0ea;
   --ink: #191816;
-  --ink-muted: #56524b;
-  --ink-subtle: #7a746a;
-  --rule: #e2ddd2;
-  --rule-strong: #c2b9a8;
+  --ink-muted: #55524b;
+  --ink-subtle: #827d74;
+  --rule: #e6e2d8;
+  --rule-strong: #cfc9bc;
+  --accent: #9e2a1f;            /* Illuminated manuscript vermilion rubrication */
+  --accent-soft: rgba(158, 42, 31, 0.09);
+  --selection-bg: #ebe4d6;
+
+  /* --- Flourishes --- */
+  --dropcap-display: block;
+  --radius: 4px;
+}
+
+/* --- Palette Preset: Pure Gallery White --- */
+:root[data-paper='white'] {
+  --bg: #ffffff;
+  --bg-elevated: #f6f6f4;
+  --bg-callout: #f5f5f3;
+  --ink: #141414;
+  --ink-muted: #52524e;
+  --ink-subtle: #80807a;
+  --rule: #e8e8e4;
+  --rule-strong: #d0d0c9;
   --accent: #9e2a1f;
   --accent-soft: rgba(158, 42, 31, 0.09);
-  --selection-bg: #ebe4d5;
+  --selection-bg: #eceae4;
 }
 
-/* --- Palette Preset: Aged Vellum / Sepia --- */
-:root[data-paper='sepia'] {
-  --bg: #ede3cd;
-  --bg-elevated: #e3d6ba;
-  --bg-callout: #e1d4b7;
-  --ink: #221b13;
-  --ink-muted: #5e503d;
-  --ink-subtle: #7c6b54;
-  --rule: #cbbba0;
-  --rule-strong: #a99574;
-  --accent: #8b2318;
-  --accent-soft: rgba(139, 35, 24, 0.11);
-  --selection-bg: #d9c7a4;
+/* --- Palette Preset: Subtle Warm Parchment --- */
+:root[data-paper='parchment'] {
+  --bg: #f5f1e7;
+  --bg-elevated: #ede7d9;
+  --bg-callout: #ece5d6;
+  --ink: #1d1b18;
+  --ink-muted: #5b5448;
+  --ink-subtle: #7e7567;
+  --rule: #ddd4c1;
+  --rule-strong: #c2b59c;
+  --accent: #9e2a1f;
+  --accent-soft: rgba(158, 42, 31, 0.1);
+  --selection-bg: #e6dac2;
 }
 
-/* --- Palette Preset: Candlelight Night --- */
+/* --- Palette Preset: Night Ink --- */
 :root[data-paper='night'] {
-  --bg: #171512;
-  --bg-elevated: #211e1a;
-  --bg-callout: #25211c;
-  --ink: #ece4d4;
-  --ink-muted: #b4a997;
-  --ink-subtle: #857b6b;
-  --rule: #332e27;
-  --rule-strong: #4d453a;
-  --accent: #d45d4a;
-  --accent-soft: rgba(212, 93, 74, 0.14);
-  --selection-bg: #3b3127;
+  --bg: #151412;
+  --bg-elevated: #1e1c19;
+  --bg-callout: #221f1c;
+  --ink: #ede9e0;
+  --ink-muted: #aea89c;
+  --ink-subtle: #7d776c;
+  --rule: #2e2b26;
+  --rule-strong: #464139;
+  --accent: #d9604d;
+  --accent-soft: rgba(217, 96, 77, 0.15);
+  --selection-bg: #383028;
 }
 
-/* --- Typography Preset: Modern Book (Newsreader) --- */
-:root[data-type='modern'] {
-  --font-display: 'Newsreader', Georgia, serif;
+/* --- Typography Preset: Editorial Serif Body (Newsreader) --- */
+:root[data-type='serif'] {
   --font-body: 'Newsreader', Georgia, serif;
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --text-base: 1.15rem;
-  --leading-body: 1.68;
+  --leading-body: 1.66;
+  --tracking-body: 0;
 }
 
-/* --- Typography Preset: Clean Sans (Inter) --- */
-:root[data-type='sans'] {
-  --font-display: 'IM Fell English SC', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --text-base: 1.04rem;
-  --leading-body: 1.72;
+/* --- Typography Preset: Full Fell Manuscript --- */
+:root[data-type='fell'] {
+  --font-body: 'IM Fell English', Georgia, serif;
+  --text-base: 1.2rem;
+  --leading-body: 1.62;
+  --tracking-body: 0;
 }
 
 /* --- Measure Presets --- */

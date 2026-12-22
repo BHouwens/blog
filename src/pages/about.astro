@@ -1,24 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/site';
-
-const astrolabeMask = `url(${withBase('ornaments/astrolabe.svg')})`;
-const fleuronMask = `url(${withBase('ornaments/fleuron.svg')})`;
 ---
 
 <BaseLayout title="About" currentPath="about">
   <header class="about-crest">
-    <span
-      class="woodcut-mark about-emblem"
-      style={`-webkit-mask-image: ${astrolabeMask}; mask-image: ${astrolabeMask};`}
-      aria-hidden="true"
-    />
     <h1><span class="rubric">A</span>bout <span class="rubric">M</span>e</h1>
-    <div
-      class="fleuron-divider"
-      style={`-webkit-mask-image: ${fleuronMask}; mask-image: ${fleuronMask}; margin: 0.75rem auto 1rem;`}
-      aria-hidden="true"
-    />
     <p class="article-subtitle">
       Personal notes on defense, financial market structure, and local AI.
     </p>
@@ -41,10 +27,10 @@ const fleuronMask = `url(${withBase('ornaments/fleuron.svg')})`;
 
     <h2>A Small Note on the Site</h2>
     <p>
-      Set in 17th-century Oxford Fell Types with Edward Tufte&ndash;style margin notes. On a wide
-      screen, footnotes live in the right margin next to the sentence that references them; on
-      mobile, tap any red number to open the note inline. You can switch paper tones or typefaces
-      anytime from the <strong>Aa · Paper</strong> menu above.
+      Display headings are set in 17th-century Oxford Fell Types paired with modern sans-serif
+      prose and Tufte-style margin notes. On desktop, footnotes float in the right margin; on
+      mobile, tap any numbered bubble to open the note inline. Use <strong>Aa · Paper</strong>
+      above to adjust paper tone, body text, or column width.
     </p>
 
     <p>

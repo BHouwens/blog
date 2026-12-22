@@ -185,7 +185,7 @@ export default function rehypeTufteSidenotes() {
                 className: ['sidenote-marker'],
                 ariaHidden: 'true',
               },
-              children: [{ type: 'text', value: `${numStr}. ` }],
+              children: [{ type: 'text', value: numStr }],
             },
             ...cloneNode(noteContent),
           ],

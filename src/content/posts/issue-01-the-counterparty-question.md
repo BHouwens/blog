@@ -3,6 +3,7 @@ title: "The Counterparty Question"
 subtitle: "Why you aren't playing against a chart — and why staying tiny is the only reason the game is playable."
 pubDate: 2026-12-22
 description: "Issue I of Building a 1-Man Hedge Fund: reframing markets around counterparties, institutional handicaps, and why staying small is an unfair advantage."
+topic: "finance"
 series: "Building a 1-Man Hedge Fund"
 seriesSlug: "building-a-1-man-hedge-fund"
 issue: 1

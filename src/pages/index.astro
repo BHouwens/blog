@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, toRoman, withBase } from '../lib/site';
+import { formatDate, TOPIC_LIST, TOPICS, toRoman, withBase } from '../lib/site';
 
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -10,23 +10,43 @@ const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 const serialPosts = allPosts
   .filter((p) => p.data.seriesSlug === 'building-a-1-man-hedge-fund')
   .sort((a, b) => (a.data.issue ?? 0) - (b.data.issue ?? 0));
+
+const countsByTopic = Object.fromEntries(
+  TOPIC_LIST.map((t) => [t.slug, allPosts.filter((p) => p.data.topic === t.slug).length])
+);
 ---
 
 <BaseLayout currentPath="home">
   <section class="front-intro">
-    <p class="kicker">Serialized Field Notes</p>
-    <h1>How markets actually behave when you stop playing against the chart.</h1>
+    <p class="kicker">Independent Essays &amp; Serialized Dispatches</p>
+    <h1>Field notes on defense, financial markets, and local AI.</h1>
     <p>
-      Essays and serialized dispatches from building a one-person systematic research desk — on
-      counterparties, why smart stories fail, real-world friction, and the craft of running a calm
-      machine.
+      Long-form notebooks on systems that meet reality: modern defense and industrial capacity,
+      building a one-person systematic trading desk, and running sovereign AI on your own silicon.
     </p>
+  </section>
+
+  <section class="desks-grid" aria-label="Topics">
+    {
+      TOPIC_LIST.map((topic) => (
+        <a class="desk-card" href={withBase(`topics/${topic.slug}/`)}>
+          <span class="desk-card-kicker">
+            {countsByTopic[topic.slug]} {countsByTopic[topic.slug] === 1 ? 'dispatch' : 'dispatches'}
+          </span>
+          <span class="desk-card-title">{topic.label}</span>
+          <span class="desk-card-desc">{topic.tagline}</span>
+        </a>
+      ))
+    }
   </section>
 
   {
     serialPosts.length > 0 && (
       <section class="series-banner">
-        <p class="kicker">Current Serial · {serialPosts.length} {serialPosts.length === 1 ? 'Issue' : 'Issues'} Published</p>
+        <p class="kicker">
+          Featured Serial · Finance · {serialPosts.length}{' '}
+          {serialPosts.length === 1 ? 'Issue' : 'Issues'} Published
+        </p>
         <h2>Building a 1-Man Hedge Fund</h2>
         <p>
           No outside investors, no Manhattan glass tower, and no billion-dollar size curse — a
@@ -43,11 +63,15 @@ const serialPosts = allPosts
   <ol class="post-list">
     {
       allPosts.map((post) => {
+        const topicMeta = TOPICS[post.data.topic];
         const issueTag =
           post.data.issueLabel || (post.data.issue ? `Issue ${toRoman(post.data.issue)}` : null);
         return (
           <li class="post-item">
             <div class="post-meta-row">
+              <a class="topic-pill" href={withBase(`topics/${topicMeta.slug}/`)}>
+                {topicMeta.label}
+              </a>
               {issueTag && <span class="issue-badge">{issueTag}</span>}
               {post.data.series && <span>{post.data.series}</span>}
               <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>

@@ -1,7 +1,42 @@
-export const SITE_TITLE = 'Field Notes from a 1-Man Hedge Fund';
-export const SITE_TAGLINE = 'Dispatches on Markets, Frictions & Solo Systems';
+export const SITE_TITLE = 'Field Notes';
+export const SITE_TAGLINE = 'Defense · Finance · Local AI';
 export const SITE_DESCRIPTION =
-  'A serialized field log on how global markets actually work, why most smart trading stories fail, and the craft of running a one-person systematic desk.';
+  'Independent essays and serialized dispatches across defense, financial market structure, and local AI systems.';
+
+export type TopicSlug = 'defense' | 'finance' | 'local-ai';
+
+export interface TopicMeta {
+  slug: TopicSlug;
+  label: string;
+  tagline: string;
+  description: string;
+}
+
+export const TOPICS: Record<TopicSlug, TopicMeta> = {
+  defense: {
+    slug: 'defense',
+    label: 'Defense',
+    tagline: 'Hardware, industrial base & modern deterrence',
+    description:
+      'Notes on defense technology, procurement economics, autonomous systems, and how industrial reality shapes modern deterrence.',
+  },
+  finance: {
+    slug: 'finance',
+    label: 'Finance',
+    tagline: 'Market structure, frictions & the 1-Man Hedge Fund serial',
+    description:
+      'Dispatches on how global markets actually behave under friction, why most compelling stories fail, and the craft of running a one-person systematic desk.',
+  },
+  'local-ai': {
+    slug: 'local-ai',
+    label: 'Local AI',
+    tagline: 'On-device models, sovereign tooling & practical inference',
+    description:
+      'Field reports on running capable AI locally — hardware economics, open weights, agentic workflows, and keeping critical workflows private and owned.',
+  },
+};
+
+export const TOPIC_LIST: TopicMeta[] = [TOPICS.defense, TOPICS.finance, TOPICS['local-ai']];
 
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL || '/';

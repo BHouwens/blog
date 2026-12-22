@@ -1,11 +1,11 @@
-# Editorial Blog (Astro + Tufte Sidenotes + GitHub Pages)
+# Field Notes (Astro + Tufte Sidenotes + GitHub Pages)
 
-A lightweight, adjustable editorial blog built with **Astro** for serialized long-form writing, automatic **Edward Tufte-style sidenotes**, and zero-config **GitHub Pages** deployment.
+A lightweight, adjustable editorial blog covering **Defense**, **Finance** (including the *Building a 1-Man Hedge Fund* serial), and **Local AI**, built with **Astro** for automatic **Edward Tufte-style sidenotes** and zero-config **GitHub Pages** deployment.
 
 ## Local Preview
 
 ```bash
-cd blog
+cd /Users/bman/blog
 npm run dev
 # Opens at http://localhost:4321
 ```
@@ -19,13 +19,14 @@ npm run preview
 
 ## Writing Posts & Tufte Sidenotes
 
-Create a Markdown file in `src/content/posts/` (e.g. `issue-02-why-smart-stories-die.md`):
+Create a Markdown file in `src/content/posts/` (set `topic` to `"defense"`, `"finance"`, or `"local-ai"`):
 
 ```markdown
 ---
 title: "Why Smart Stories Die"
 subtitle: "Why airtight economic logic still loses money — and how untradeable anomalies become 0-bps armor."
 pubDate: 2026-12-29
+topic: "finance"
 series: "Building a 1-Man Hedge Fund"
 seriesSlug: "building-a-1-man-hedge-fund"
 issue: 2
@@ -50,12 +51,10 @@ You can also add an unnumbered margin aside.[^mn-aside]
 
 ## Publishing to GitHub Pages (One-Time Setup)
 
-This directory is an independent git repository (ignored by the parent `calligraphy` repo so private research stays completely isolated).
-
 1. Create a new **public** GitHub repository (e.g. `field-notes` or `blog`) under `BHouwens`.
-2. Push this directory:
+2. Push this repository:
    ```bash
-   cd blog
+   cd /Users/bman/blog
    git remote add origin git@github.com:BHouwens/<repo-name>.git
    git push -u origin main
    ```

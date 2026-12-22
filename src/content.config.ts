@@ -9,6 +9,7 @@ const posts = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     description: z.string().optional(),
+    topic: z.enum(['defense', 'finance', 'local-ai']),
     series: z.string().optional(),
     seriesSlug: z.string().optional(),
     issue: z.number().int().positive().optional(),

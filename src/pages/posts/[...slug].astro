@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { estimateReadingMinutes, formatDate, toRoman, withBase } from '../../lib/site';
+import { estimateReadingMinutes, formatDate, TOPICS, toRoman, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -15,6 +15,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const readingMins = estimateReadingMinutes(post.body || '');
+const topicMeta = TOPICS[post.data.topic];
 const issueTag =
   post.data.issueLabel || (post.data.issue ? `Issue ${toRoman(post.data.issue)}` : null);
 
@@ -36,17 +37,21 @@ if (post.data.seriesSlug) {
 <BaseLayout
   title={post.data.title}
   description={post.data.description || post.data.subtitle}
+  currentPath={post.data.topic}
 >
   <article>
     <header class="article-header">
-      {
-        post.data.series && post.data.seriesSlug && (
-          <a class="article-series-crumb" href={withBase(`series/${post.data.seriesSlug}/`)}>
-            <span>{post.data.series}</span>
-            {issueTag && <span>· {issueTag}</span>}
-          </a>
-        )
-      }
+      <div class="article-crumbs">
+        <a class="topic-pill" href={withBase(`topics/${topicMeta.slug}/`)}>{topicMeta.label}</a>
+        {
+          post.data.series && post.data.seriesSlug && (
+            <a class="article-series-crumb" href={withBase(`series/${post.data.seriesSlug}/`)}>
+              <span>{post.data.series}</span>
+              {issueTag && <span>· {issueTag}</span>}
+            </a>
+          )
+        }
+      </div>
 
       <h1 class="article-title">{post.data.title}</h1>
       {post.data.subtitle && <p class="article-subtitle">{post.data.subtitle}</p>}

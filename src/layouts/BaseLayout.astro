@@ -62,13 +62,10 @@ const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE
           </a>
 
           <nav class="masthead-nav" aria-label="Primary">
-            <a href={withBase('')} aria-current={currentPath === 'home' ? 'page' : undefined}>Dispatches</a>
-            <a
-              href={withBase('series/building-a-1-man-hedge-fund/')}
-              aria-current={currentPath === 'series' ? 'page' : undefined}
-            >
-              The Serial
-            </a>
+            <a href={withBase('')} aria-current={currentPath === 'home' ? 'page' : undefined}>All</a>
+            <a href={withBase('topics/defense/')} aria-current={currentPath === 'defense' ? 'page' : undefined}>Defense</a>
+            <a href={withBase('topics/finance/')} aria-current={currentPath === 'finance' ? 'page' : undefined}>Finance</a>
+            <a href={withBase('topics/local-ai/')} aria-current={currentPath === 'local-ai' ? 'page' : undefined}>Local AI</a>
             <a href={withBase('about/')} aria-current={currentPath === 'about' ? 'page' : undefined}>Colophon</a>
             <a href={withBase('rss.xml')}>RSS</a>
 

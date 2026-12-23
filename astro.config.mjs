@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import rehypeEmbeds from './src/plugins/rehype-embeds.mjs';
+import rehypeTickers from './src/plugins/rehype-tickers.mjs';
 import rehypeTufteSidenotes from './src/plugins/rehype-tufte-sidenotes.mjs';
 
 // Automatically populated by .github/workflows/deploy.yml on GitHub Pages.
@@ -19,6 +21,6 @@ export default defineConfig({
       theme: 'github-light',
       wrap: true,
     },
-    rehypePlugins: [rehypeTufteSidenotes],
+    rehypePlugins: [rehypeEmbeds, rehypeTickers, rehypeTufteSidenotes],
   },
 });

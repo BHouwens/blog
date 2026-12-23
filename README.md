@@ -1,4 +1,4 @@
-# Field Notes (Astro + Tufte Sidenotes + GitHub Pages)
+# Houwens (Astro + Tufte Sidenotes + GitHub Pages)
 
 A lightweight, adjustable editorial blog covering **Defense**, **Finance** (including the *Building a 1-Man Hedge Fund* serial), and **Local AI**, built with **Astro** for automatic **Edward Tufte-style sidenotes** and zero-config **GitHub Pages** deployment.
 

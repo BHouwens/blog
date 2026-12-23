@@ -1,56 +1,31 @@
 ---
+import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MarginPlate from '../components/MarginPlate.astro';
 import { DEFAULT_ENGRAVING, withBase } from '../lib/site';
 
 const printerUrl = withBase(DEFAULT_ENGRAVING.file);
+const about = await getEntry('pages', 'about');
+if (!about) throw new Error('Missing src/content/pages/about.md');
+const { Content } = await render(about);
 ---
 
 <BaseLayout title="About" currentPath="about">
-  <div class="article-hero-grid">
+  <div class:list={['article-hero-grid', { 'no-subtitle': !about.data.subtitle }]}>
     <header class="about-crest">
-      <h1><span class="rubric">A</span>bout <span class="rubric">M</span>e</h1>
-      <p class="article-subtitle">
-        Personal notes on defense, financial market structure, and local AI.
-      </p>
+      <h1>{about.data.title}</h1>
+      {about.data.subtitle && <p class="article-subtitle">{about.data.subtitle}</p>}
     </header>
-
-    <figure class="article-margin-plate" aria-label={DEFAULT_ENGRAVING.title}>
-      <div
-        class="woodcut-plate"
-        style={`aspect-ratio: ${DEFAULT_ENGRAVING.ratio}; -webkit-mask-image: url(${printerUrl}); mask-image: url(${printerUrl});`}
-        aria-hidden="true"
-      />
-      <figcaption class="sidebar-plate-caption">{DEFAULT_ENGRAVING.caption}</figcaption>
-    </figure>
   </div>
 
   <div class="editorial-body has-dropcap">
-    <p>
-      Welcome — this is my personal notebook on the internet. I write here to think out loud about
-      three things I spend a lot of time building and studying: <strong>defense</strong>,
-      <strong>finance</strong> (including an ongoing serial on building a one-person systematic
-      trading desk), and <strong>local AI</strong>.
-    </p>
-
-    <p>
-      <em>Replace this paragraph with your own bio, what you&rsquo;re working on, and how readers
-      can reach you (email, GitHub, X, etc.).</em>
-    </p>
-
-    <hr />
-
-    <h2>A Small Note on the Site</h2>
-    <p>
-      Display headings are set in 17th-century Oxford Fell Types paired with modern sans-serif
-      prose and Tufte-style margin notes. Woodcut illustrations are drawn from Jost Amman&rsquo;s
-      <em>Das St&auml;ndebuch</em> (Frankfurt, 1568). On desktop, footnotes float in the right
-      margin; on mobile, tap any numbered bubble to open the note inline. Use
-      <strong>Aa · Paper</strong> above to adjust paper tone, body text, or column width.
-    </p>
-
-    <p>
-      Nothing written here is financial or professional advice — just personal notes and
-      observations.
-    </p>
+    <MarginPlate
+      inBody
+      title={DEFAULT_ENGRAVING.title}
+      caption={DEFAULT_ENGRAVING.caption}
+      ratio={DEFAULT_ENGRAVING.ratio}
+      url={printerUrl}
+    />
+    <Content />
   </div>
 </BaseLayout>

@@ -1,24 +1,23 @@
 ---
 import '../styles/theme.css';
 import '../styles/global.css';
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, withBase } from '../lib/site';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SHOW_TALKS, withBase } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
   currentPath?: string;
+  noindex?: boolean;
 }
 
 const {
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
   currentPath = '',
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE}`;
-
-// Rubricates the opening letter of each word in the masthead title
-const titleWords = SITE_TITLE.split(/\s+/);
 ---
 
 <!doctype html>
@@ -27,15 +26,16 @@ const titleWords = SITE_TITLE.split(/\s+/);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{pageTitle}</title>
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={withBase('rss.xml')} />
 
-    <!-- 17th-century Oxford Fell Types + modern/sans reading alternatives -->
+    <!-- Warm transitional book serifs (Literata, Lora, Source Serif 4) + Inter UI & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&family=Lora:ital,wght@0,400..600;1,400..500&family=UnifrakturCook:wght@700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..500&display=swap"
       rel="stylesheet"
     />
 
@@ -44,11 +44,20 @@ const titleWords = SITE_TITLE.split(/\s+/);
       (() => {
         try {
           const root = document.documentElement;
-          const paper = localStorage.getItem('ed-paper');
+          const validPaper = new Set(['cobalt', 'radar', 'signal', 'terminal']);
+          const validType = new Set(['literata', 'lora', 'source', 'georgia']);
+          // Any saved palette wins. On a first visit, follow the OS light/dark setting.
+          const stored = localStorage.getItem('ed-paper');
+          const paper =
+            stored && validPaper.has(stored)
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'terminal'
+                : 'cobalt';
           const type = localStorage.getItem('ed-type');
           const measure = localStorage.getItem('ed-measure');
-          if (paper && paper !== 'paper') root.dataset.paper = paper;
-          if (type && type !== 'modern-mix') root.dataset.type = type;
+          if (paper !== 'cobalt') root.dataset.paper = paper;
+          if (type && type !== 'literata' && validType.has(type)) root.dataset.type = type;
           if (measure && measure !== 'default') root.dataset.measure = measure;
         } catch {}
       })();
@@ -61,17 +70,7 @@ const titleWords = SITE_TITLE.split(/\s+/);
         <div class="masthead-inner">
           <a href={withBase('')} class="masthead-brand">
             <span class="masthead-wordmark">
-              <span class="masthead-title">
-                {
-                  titleWords.map((word, idx) => (
-                    <>
-                      <span class="rubric">{word[0]}</span>
-                      {word.slice(1)}
-                      {idx < titleWords.length - 1 ? ' ' : ''}
-                    </>
-                  ))
-                }
-              </span>
+              <span class="masthead-title">{SITE_TITLE}</span>
               <span class="masthead-tagline">{SITE_TAGLINE}</span>
             </span>
           </a>
@@ -79,6 +78,7 @@ const titleWords = SITE_TITLE.split(/\s+/);
           <nav class="masthead-nav" aria-label="Primary">
             <a href={withBase('')} aria-current={currentPath === 'home' ? 'page' : undefined}>Writing</a>
             <a href={withBase('about/')} aria-current={currentPath === 'about' ? 'page' : undefined}>About</a>
+            {SHOW_TALKS && <a href={withBase('talks/')} aria-current={currentPath === 'talks' ? 'page' : undefined}>Talks</a>}
             <a href={withBase('rss.xml')}>RSS</a>
 
             <div class="style-drawer">
@@ -94,21 +94,22 @@ const titleWords = SITE_TITLE.split(/\s+/);
 
               <div class="style-panel" id="style-panel" hidden>
                 <div class="style-group">
-                  <span class="style-label">Paper &amp; Ink</span>
+                  <span class="style-label">Palette</span>
                   <div class="style-pills" data-pref="paper">
-                    <button type="button" class="style-pill" data-val="paper">Warm White</button>
-                    <button type="button" class="style-pill" data-val="white">White</button>
-                    <button type="button" class="style-pill" data-val="parchment">Parchment</button>
-                    <button type="button" class="style-pill" data-val="night">Night</button>
+                    <button type="button" class="style-pill" data-val="cobalt">Cobalt</button>
+                    <button type="button" class="style-pill" data-val="radar">Radar</button>
+                    <button type="button" class="style-pill" data-val="signal">Signal</button>
+                    <button type="button" class="style-pill" data-val="terminal">Terminal</button>
                   </div>
                 </div>
 
                 <div class="style-group">
-                  <span class="style-label">Body Text</span>
+                  <span class="style-label">Typeface</span>
                   <div class="style-pills" data-pref="type">
-                    <button type="button" class="style-pill" data-val="modern-mix">Sans</button>
-                    <button type="button" class="style-pill" data-val="serif">Newsreader</button>
-                    <button type="button" class="style-pill" data-val="fell">Fell</button>
+                    <button type="button" class="style-pill" data-val="literata">Literata</button>
+                    <button type="button" class="style-pill" data-val="lora">Lora</button>
+                    <button type="button" class="style-pill" data-val="source">Source Serif</button>
+                    <button type="button" class="style-pill" data-val="georgia">Georgia</button>
                   </div>
                 </div>
 
@@ -122,6 +123,20 @@ const titleWords = SITE_TITLE.split(/\s+/);
                 </div>
               </div>
             </div>
+
+            <button
+              type="button"
+              class="theme-switch"
+              id="theme-switch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Dark mode (Terminal palette)"
+              title="Light (Cobalt) / Dark (Terminal)"
+            >
+              <svg class="ts-icon ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              <svg class="ts-icon ts-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+              <span class="ts-knob"></span>
+            </button>
           </nav>
         </div>
       </header>
@@ -133,7 +148,7 @@ const titleWords = SITE_TITLE.split(/\s+/);
       <footer class="site-footer">
         <span>❦ {SITE_TITLE} · Woodcuts from Jost Amman&rsquo;s <em>Das St&auml;ndebuch</em> (1568)</span>
         <span>
-          <a href={withBase('about/')}>About</a> · <a href={withBase('rss.xml')}>RSS</a>
+          <a href={withBase('about/')}>About</a> · {SHOW_TALKS && <><a href={withBase('talks/')}>Talks &amp; Publications</a> · </>}<a href={withBase('rss.xml')}>RSS</a>
         </span>
       </footer>
     </div>
@@ -144,12 +159,22 @@ const titleWords = SITE_TITLE.split(/\s+/);
         const panel = document.getElementById('style-panel');
         if (!btn || !panel) return;
 
-        const defaults = { paper: 'paper', type: 'modern-mix', measure: 'default' };
+        const defaults = {
+          paper: 'cobalt',
+          type: 'literata',
+          measure: 'default',
+        };
+        const validPrefs = {
+          paper: new Set(['cobalt', 'radar', 'signal', 'terminal']),
+          type: new Set(['literata', 'lora', 'source', 'georgia']),
+          measure: new Set(['compact', 'default', 'wide']),
+        };
         const root = document.documentElement;
 
         function getPref(key) {
           try {
-            return localStorage.getItem(`ed-${key}`) || defaults[key];
+            const stored = localStorage.getItem(`ed-${key}`);
+            return stored && validPrefs[key]?.has(stored) ? stored : defaults[key];
           } catch {
             return defaults[key];
           }
@@ -165,6 +190,13 @@ const titleWords = SITE_TITLE.split(/\s+/);
             localStorage.setItem(`ed-${key}`, val);
           } catch {}
           syncButtons();
+          paintSwitch();
+        }
+
+        // The light/dark switch reflects whether the active palette is the dark one (terminal).
+        function paintSwitch() {
+          const sw = document.getElementById('theme-switch');
+          if (sw) sw.setAttribute('aria-checked', String(getPref('paper') === 'terminal'));
         }
 
         function syncButtons() {
@@ -208,6 +240,29 @@ const titleWords = SITE_TITLE.split(/\s+/);
         });
 
         syncButtons();
+
+        // Light / dark switch: a quick toggle between the dark palette (terminal) and
+        // whichever light palette (cobalt, radar or signal) you last picked.
+        const sw = document.getElementById('theme-switch');
+        if (sw) {
+          sw.addEventListener('click', () => {
+            const current = getPref('paper');
+            let next;
+            try {
+              if (current === 'terminal') {
+                const last = localStorage.getItem('ed-light');
+                next = last && validPrefs.paper.has(last) && last !== 'terminal' ? last : 'cobalt';
+              } else {
+                localStorage.setItem('ed-light', current);
+                next = 'terminal';
+              }
+            } catch {
+              next = current === 'terminal' ? 'cobalt' : 'terminal';
+            }
+            setPref('paper', next);
+          });
+          paintSwitch();
+        }
       })();
     </script>
   </body>

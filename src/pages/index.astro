@@ -91,19 +91,29 @@ const plateMap = {
             return (
               <li class="post-item" data-topic={post.data.topic}>
                 <div class="post-meta-row">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <span class="article-meta-sep" aria-hidden="true">·</span>
                   <button
                     type="button"
-                    class="topic-pill"
+                    class="post-meta-topic"
                     data-filter-jump={topicMeta.slug}
                     title={`Filter by ${topicMeta.label}`}
                   >
                     {topicMeta.label}
                   </button>
-                  {issueTag && <span class="issue-badge">{issueTag}</span>}
-                  {post.data.series && <span>{post.data.series}</span>}
-                  <time datetime={post.data.pubDate.toISOString()}>
-                    {formatDate(post.data.pubDate)}
-                  </time>
+                  {
+                    post.data.series && (
+                      <>
+                        <span class="article-meta-sep" aria-hidden="true">·</span>
+                        <span class="post-meta-series">
+                          {post.data.series}
+                          {issueTag ? `, ${issueTag}` : ''}
+                        </span>
+                      </>
+                    )
+                  }
                 </div>
                 <h2 class="post-item-title">
                   <a href={withBase(`posts/${post.id}/`)}>{post.data.title}</a>
@@ -207,7 +217,7 @@ const plateMap = {
         const plate = plateMap[active] || plateMap.all;
         if (plateArt && plate) {
           plateArt.style.aspectRatio = plate.ratio;
-          plateArt.style.webkitMaskImage = `url(${plate.url})`;
+          plateArt.style.setProperty('-webkit-mask-image', `url(${plate.url})`);
           plateArt.style.maskImage = `url(${plate.url})`;
         }
         if (plateCaption && plate) {

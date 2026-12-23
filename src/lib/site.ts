@@ -1,7 +1,11 @@
-export const SITE_TITLE = 'Field Notes';
+export const SITE_TITLE = 'Houwens';
 export const SITE_TAGLINE = 'Defense, Finance & Local AI';
 export const SITE_DESCRIPTION =
   'Personal essays and notes on defense, financial market structure, and local AI.';
+
+/** Flip to true to link the Talks & Publications page from the header and footer.
+ *  While false the page still builds at /talks/ but is unlinked and marked noindex. */
+export const SHOW_TALKS = false;
 
 export type TopicSlug = 'defense' | 'finance' | 'local-ai';
 

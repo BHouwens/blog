@@ -1,0 +1,22 @@
+---
+// Woodcut plate shown in the right margin on wide screens.
+// `inBody` places it inside the text column (as a margin float, like a sidenote)
+// so it doesn't stretch the heading block when there is no subtitle.
+interface Props {
+  title: string;
+  caption: string;
+  ratio: string | number;
+  url: string;
+  inBody?: boolean;
+}
+const { title, caption, ratio, url, inBody = false } = Astro.props;
+---
+
+<figure class:list={['article-margin-plate', { 'in-body': inBody }]} aria-label={title}>
+  <div
+    class="woodcut-plate"
+    style={`aspect-ratio: ${ratio}; -webkit-mask-image: url(${url}); mask-image: url(${url});`}
+    aria-hidden="true"
+  />
+  <figcaption class="sidebar-plate-caption">{caption}</figcaption>
+</figure>

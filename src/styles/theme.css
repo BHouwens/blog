@@ -1,121 +1,147 @@
 /* ==========================================================================
-   ADJUSTABLE DESIGN SYSTEM — MEDIEVAL DISPLAY × MODERN SWISS BODY
+   ADJUSTABLE DESIGN SYSTEM — WARM BOOK SERIF × MODERN UI & 1568 WOODCUTS
    --------------------------------------------------------------------------
    Visual tension:
-   - Headings, masthead, drop caps & epigraphs in 17th-c. Oxford Fell Types
-     with subtle vermilion rubrication & antique engravings.
-   - Body prose, Tufte sidenotes, footnote bubbles & UI controls in crisp
-     modern sans-serif on whisper-warm gallery paper (#faf9f6).
+   - Soft, warm transitional book serif (Literata default, with Lora,
+     Source Serif 4 & Georgia in Aa · Paper) + authentic 1568 Jost Amman
+     woodcuts + subtle vermilion accents.
+   - Crisp modern Inter sans for UI chrome, Tufte margin cards, and round
+     footnote bubbles on generous whisper-warm gallery paper (#faf9f6).
    ========================================================================== */
 
 :root {
-  /* --- Default: Fell Display × Crisp Modern Sans Body --- */
-  --font-display: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
-  --font-display-serif: 'IM Fell English', Georgia, serif;
-  --font-sc: 'IM Fell English SC', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* --- Default: Literata (warm transitional book serif) × Crisp Inter UI --- */
+  --font-display: 'Literata', Georgia, serif;
+  --font-display-serif: 'Literata', Georgia, serif;
+  --weight-display: 400;
+  --tracking-display: -0.015em;
+  --font-body: 'Literata', Georgia, serif;
   --font-sidenote: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-wordmark: 'UnifrakturCook', 'Literata', Georgia, serif; /* site title; swap here, e.g. 'Cormorant SC' */
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* --- Core Type Scale & Rhythm --- */
-  --text-base: 1.03125rem;      /* 16.5px crisp modern sans */
-  --leading-body: 1.72;
-  --tracking-body: -0.008em;
-  --text-sidenote: 0.8125rem;   /* 13px clean sans margin notes */
-  --leading-sidenote: 1.54;
+  /* --- Core Type Scale & Airy Rhythm --- */
+  --text-base: 1.09rem;         /* ~17.5px soft, generous reading size */
+  --leading-body: 1.82;
+  --tracking-body: -0.003em;
+  --text-sidenote: 0.75rem;     /* 12px quiet Inter margin notes */
+  --leading-sidenote: 1.55;
 
-  /* --- Layout & Tufte Margin Geometry --- */
-  --page-max-width: 1120px;
-  --measure: 630px;
-  --sidenote-width: 280px;
-  --sidenote-gap: 48px;
-  --content-pad-x: clamp(1.25rem, 4vw, 3rem);
+  /* --- Layout & Generous Tufte Margin Geometry --- */
+  --page-max-width: 1180px;
+  --measure: 720px;
+  --sidenote-width: 220px;
+  --sidenote-gap: 40px;
+  --content-pad-x: clamp(1.5rem, 5vw, 4rem);
 
-  /* --- Default Palette: Whisper-Warm Rag White (very subtle parchment tint) --- */
-  --bg: #faf9f6;
-  --bg-elevated: #f3f1ec;
-  --bg-callout: #f2f0ea;
-  --ink: #191816;
-  --ink-muted: #55524b;
-  --ink-subtle: #827d74;
-  --rule: #e6e2d8;
-  --rule-strong: #cfc9bc;
-  --accent: #9e2a1f;            /* Illuminated manuscript vermilion rubrication */
-  --accent-soft: rgba(158, 42, 31, 0.09);
-  --selection-bg: #ebe4d6;
+  /* --- Default Palette: Blueprint Cobalt (cool alabaster + 4-step slate-navy ink ramp) --- */
+  --bg: #f8f9fb;
+  --bg-elevated: #eff2f7;
+  --bg-callout: #edf1f8;
+  --ink: #181d27;
+  --ink-soft: #313a4b;          /* Subtitles, italicized leads & secondary prose */
+  --ink-muted: #525d70;         /* Sidenotes, blockquotes, archive links */
+  --ink-subtle: #808b9d;        /* Dates, captions, separators, footer */
+  --rule: #e2e7f0;
+  --rule-strong: #c6cfde;
+  --accent: #2563eb;            /* Precision cobalt blue (used sparingly) */
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --selection-bg: #dbeafe;
 
   /* --- Flourishes --- */
   --dropcap-display: block;
   --radius: 4px;
 }
 
-/* --- Palette Preset: Pure Gallery White --- */
-:root[data-paper='white'] {
-  --bg: #ffffff;
-  --bg-elevated: #f6f6f4;
-  --bg-callout: #f5f5f3;
-  --ink: #141414;
-  --ink-muted: #52524e;
-  --ink-subtle: #80807a;
-  --rule: #e8e8e4;
-  --rule-strong: #d0d0c9;
-  --accent: #9e2a1f;
-  --accent-soft: rgba(158, 42, 31, 0.09);
-  --selection-bg: #eceae4;
+/* --- Palette Preset: Radar Teal (defense / systems engineering mineral paper) --- */
+:root[data-paper='radar'] {
+  --bg: #f7f9f8;
+  --bg-elevated: #edf3f1;
+  --bg-callout: #eaf1ee;
+  --ink: #151e1b;
+  --ink-soft: #2e3d38;
+  --ink-muted: #4d605a;
+  --ink-subtle: #788b84;
+  --rule: #dce6e2;
+  --rule-strong: #bccdc6;
+  --accent: #0d7c66;
+  --accent-soft: rgba(13, 124, 102, 0.1);
+  --selection-bg: #d1f0e6;
 }
 
-/* --- Palette Preset: Subtle Warm Parchment --- */
-:root[data-paper='parchment'] {
-  --bg: #f5f1e7;
-  --bg-elevated: #ede7d9;
-  --bg-callout: #ece5d6;
-  --ink: #1d1b18;
-  --ink-muted: #5b5448;
-  --ink-subtle: #7e7567;
-  --rule: #ddd4c1;
-  --rule-strong: #c2b59c;
-  --accent: #9e2a1f;
-  --accent-soft: rgba(158, 42, 31, 0.1);
-  --selection-bg: #e6dac2;
+/* --- Palette Preset: Signal Orange (Braun / aerospace flight-recorder contrast) --- */
+:root[data-paper='signal'] {
+  --bg: #fafaf9;
+  --bg-elevated: #f2f2f0;
+  --bg-callout: #f0f0ed;
+  --ink: #17171a;
+  --ink-soft: #36363d;
+  --ink-muted: #575761;
+  --ink-subtle: #878792;
+  --rule: #e4e4e7;
+  --rule-strong: #c9c9cf;
+  --accent: #d9480f;
+  --accent-soft: rgba(217, 72, 15, 0.1);
+  --selection-bg: #ffedd5;
 }
 
-/* --- Palette Preset: Night Ink --- */
-:root[data-paper='night'] {
-  --bg: #151412;
-  --bg-elevated: #1e1c19;
-  --bg-callout: #221f1c;
-  --ink: #ede9e0;
-  --ink-muted: #aea89c;
-  --ink-subtle: #7d776c;
-  --rule: #2e2b26;
-  --rule-strong: #464139;
-  --accent: #d9604d;
-  --accent-soft: rgba(217, 96, 77, 0.15);
-  --selection-bg: #383028;
+/* --- Palette Preset: Terminal Dark (obsidian slate + electric cyan-blue) --- */
+:root[data-paper='terminal'] {
+  --bg: #0d1117;
+  --bg-elevated: #151b23;
+  --bg-callout: #18202a;
+  --ink: #e6edf3;
+  --ink-soft: #c5d0dc;
+  --ink-muted: #93a1b3;
+  --ink-subtle: #667588;
+  --rule: #252e3a;
+  --rule-strong: #394657;
+  --accent: #58a6ff;
+  --accent-soft: rgba(88, 166, 255, 0.16);
+  --selection-bg: #1e3a5f;
+  color-scheme: dark;
 }
 
-/* --- Typography Preset: Editorial Serif Body (Newsreader) --- */
-:root[data-type='serif'] {
-  --font-body: 'Newsreader', Georgia, serif;
-  --text-base: 1.15rem;
-  --leading-body: 1.66;
+/* --- Essay Typeface Presets (Literata is default; switchable in Aa · Paper) --- */
+:root[data-type='lora'] {
+  --font-display: 'Lora', Georgia, serif;
+  --font-display-serif: 'Lora', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --weight-display: 400;
+  --tracking-display: -0.012em;
+  --text-base: 1.08rem;
+  --leading-body: 1.84;
   --tracking-body: 0;
 }
 
-/* --- Typography Preset: Full Fell Manuscript --- */
-:root[data-type='fell'] {
-  --font-body: 'IM Fell English', Georgia, serif;
-  --text-base: 1.2rem;
-  --leading-body: 1.62;
+:root[data-type='source'] {
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-display-serif: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --weight-display: 400;
+  --tracking-display: -0.015em;
+  --text-base: 1.12rem;
+  --leading-body: 1.8;
+  --tracking-body: 0;
+}
+
+:root[data-type='georgia'] {
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-display-serif: Georgia, 'Times New Roman', serif;
+  --font-body: Georgia, 'Times New Roman', serif;
+  --weight-display: 400;
+  --tracking-display: -0.012em;
+  --text-base: 1.075rem;
+  --leading-body: 1.82;
   --tracking-body: 0;
 }
 
 /* --- Measure Presets --- */
 :root[data-measure='compact'] {
-  --measure: 570px;
+  --measure: 650px;
 }
 
 :root[data-measure='wide'] {
-  --measure: 690px;
+  --measure: 780px;
 }

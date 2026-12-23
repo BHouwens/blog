@@ -24,6 +24,7 @@ body {
   font-size: var(--text-base);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
+  font-optical-sizing: auto;
   color: var(--ink);
   background-color: var(--bg);
   text-rendering: optimizeLegibility;
@@ -91,9 +92,9 @@ a:hover {
 /* ---------- Masthead ---------- */
 
 .masthead {
-  padding: 1.85rem 0 1.25rem;
+  padding: 2.5rem 0 1.65rem;
   border-bottom: 1px solid var(--rule);
-  margin-bottom: clamp(2.25rem, 5vw, 3.6rem);
+  margin-bottom: clamp(3.25rem, 7vw, 5rem);
 }
 
 .masthead-inner {
@@ -122,19 +123,19 @@ a:hover {
 }
 
 .masthead-title {
-  font-family: var(--font-sc);
-  font-size: 1.7rem;
-  font-weight: 400;
+  font-family: var(--font-wordmark);
+  font-size: 2.1rem;
+  font-weight: 700;
   line-height: 1.05;
-  letter-spacing: 0.015em;
+  letter-spacing: 0;
   color: var(--ink);
 }
 
 .masthead-tagline {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-display-serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  letter-spacing: 0;
   color: var(--ink-subtle);
 }
 
@@ -156,7 +157,74 @@ a:hover {
 
 .masthead-nav a:hover,
 .masthead-nav a[aria-current='page'] {
-  color: var(--accent);
+  color: var(--ink);
+}
+
+.masthead-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.32em;
+}
+
+/* ---------- Light / Dark switch (cobalt / terminal) ---------- */
+
+.theme-switch {
+  appearance: none;
+  position: relative;
+  width: 3.1rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 200ms ease;
+}
+
+.theme-switch:hover {
+  border-color: var(--accent);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ts-icon {
+  position: absolute;
+  top: 50%;
+  width: 0.82rem;
+  height: 0.82rem;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--ink-subtle);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ts-sun { left: 0.38rem; }
+.ts-moon { right: 0.38rem; }
+
+.ts-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.6rem - 6px);
+  height: calc(1.6rem - 6px);
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.22;
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-switch[aria-checked='true'] .ts-knob {
+  transform: translateX(1.5rem);
+}
+
+.theme-switch[aria-checked='false'] .ts-sun,
+.theme-switch[aria-checked='true'] .ts-moon {
+  stroke: var(--accent);
 }
 
 /* ---------- Live Style / Paper Drawer ---------- */
@@ -246,9 +314,9 @@ a:hover {
 }
 
 .style-pill.is-active {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 /* ---------- Home Grid: Articles + Right Archive Sidebar ---------- */
@@ -260,7 +328,7 @@ a:hover {
   align-items: start;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1120px) {
   .editorial-home-grid {
     grid-template-columns: minmax(0, var(--measure)) var(--sidenote-width);
     column-gap: var(--sidenote-gap);
@@ -270,9 +338,9 @@ a:hover {
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 2rem;
-  padding-bottom: 1.25rem;
+  gap: 0.55rem;
+  margin-bottom: 2.75rem;
+  padding-bottom: 1.6rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -297,9 +365,9 @@ a:hover {
 }
 
 .filter-pill.is-active {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .post-list {
@@ -310,7 +378,7 @@ a:hover {
 }
 
 .post-item {
-  padding: 1.5rem 0;
+  padding: 2.25rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -325,51 +393,50 @@ a:hover {
 .post-meta-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 0.75rem;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
   font-family: var(--font-ui);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: var(--ink-subtle);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
 }
 
-.issue-badge {
-  color: var(--accent);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  font-size: 0.7rem;
-}
-
-.topic-pill {
+.post-meta-topic {
   appearance: none;
-  display: inline-block;
+  background: none;
+  border: 0;
+  padding: 0;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--ink-muted);
-  background: var(--bg-elevated);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.14rem 0.6rem;
-  text-decoration: none;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition: color 140ms ease;
 }
 
-.topic-pill:hover {
-  border-color: var(--accent);
+.post-meta-topic:hover {
   color: var(--accent);
+}
+
+.post-meta-series {
+  font-family: var(--font-display-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
 }
 
 .post-item-title {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1.15;
-  margin: 0 0 0.45rem;
+  font-size: 1.62rem;
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  font-optical-sizing: auto;
+  line-height: 1.22;
+  margin: 0 0 0.55rem;
+}
+
+.post-item-title:last-child {
+  margin-bottom: 0;
 }
 
 .post-item-title a {
@@ -378,9 +445,11 @@ a:hover {
 
 .post-item-subtitle {
   margin: 0;
+  font-family: var(--font-display-serif);
+  font-style: italic;
   color: var(--ink-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.98rem;
+  line-height: 1.62;
 }
 
 /* ---------- Right Archive Sidebar ---------- */
@@ -389,12 +458,12 @@ a:hover {
   font-family: var(--font-ui);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1120px) {
   .archive-sidebar {
-    padding-left: 1.25rem;
+    padding-left: 2rem;
     border-left: 1px solid var(--rule);
     position: sticky;
-    top: 2rem;
+    top: 2.5rem;
   }
 }
 
@@ -414,10 +483,10 @@ a:hover {
 
 .archive-year {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  color: var(--accent);
-  margin: 0 0 0.45rem;
+  color: var(--ink-subtle);
+  margin: 0 0 0.55rem;
 }
 
 .archive-list {
@@ -427,7 +496,7 @@ a:hover {
 }
 
 .archive-list li + li {
-  margin-top: 0.5rem;
+  margin-top: 0.72rem;
 }
 
 .archive-link {
@@ -441,7 +510,7 @@ a:hover {
 }
 
 .archive-link:hover .archive-title {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .archive-date {
@@ -454,9 +523,9 @@ a:hover {
 .archive-title {
   flex: 1;
   font-family: var(--font-ui);
-  font-size: 0.84rem;
-  font-weight: 450;
-  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 400;
+  color: var(--ink-muted);
   transition: color 140ms ease;
 }
 
@@ -468,16 +537,16 @@ a:hover {
 }
 
 .archive-series-block {
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--rule);
 }
 
 /* ---------- 1568 Woodcut Plates (CSS mask inherits ink across themes) ---------- */
 
 .sidebar-plate {
-  margin: 0 0 1.75rem;
-  padding-bottom: 1.35rem;
+  margin: 0 0 2.5rem;
+  padding-bottom: 2rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -500,18 +569,25 @@ a:hover {
 }
 
 .sidebar-plate-caption {
-  margin-top: 0.55rem;
+  margin-top: 0.85rem;
   font-family: var(--font-display-serif);
   font-style: italic;
   font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--ink-subtle);
 }
 
 .article-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, var(--measure));
-  gap: 1.5rem;
+  gap: 2rem;
   align-items: start;
+  margin-bottom: clamp(3rem, 6vw, 4.25rem);
+}
+
+/* Without a subtitle the header block is shorter, so the gap to the body shrinks with it */
+.article-hero-grid.no-subtitle {
+  margin-bottom: clamp(2rem, 4.5vw, 2.9rem);
 }
 
 .article-margin-plate {
@@ -519,7 +595,7 @@ a:hover {
   margin: 0;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1120px) {
   .article-hero-grid {
     grid-template-columns: minmax(0, var(--measure)) var(--sidenote-width);
     column-gap: var(--sidenote-gap);
@@ -527,12 +603,21 @@ a:hover {
 
   .article-margin-plate {
     display: block;
-    padding-left: 1.25rem;
-    border-left: 1px solid var(--rule);
+    padding-top: 0.2rem;
+  }
+
+  /* No subtitle: plate floats in the margin beside the body, like a sidenote,
+     so the heading block keeps its natural height. Sidenotes stack beneath it. */
+  .editorial-body > .article-margin-plate.in-body {
+    float: right;
+    clear: right;
+    width: var(--sidenote-width);
+    margin: 0.35rem calc(-1 * (var(--sidenote-width) + var(--sidenote-gap))) 1.6rem 0;
+    padding: 0;
   }
 
   .article-margin-plate .woodcut-plate {
-    max-width: 152px;
+    max-width: 124px;
   }
 }
 
@@ -561,9 +646,11 @@ a:hover {
 
 .front-intro h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.5vw, 3rem);
-  font-weight: 400;
-  line-height: 1.08;
+  font-size: clamp(2.1rem, 4.5vw, 2.95rem);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  font-optical-sizing: auto;
+  line-height: 1.1;
   margin: 0 0 0.85rem;
 }
 
@@ -587,113 +674,100 @@ a:hover {
 
 .about-crest {
   max-width: var(--measure);
-  margin: 0 0 2.25rem;
-  padding-bottom: 1.6rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.about-engraving {
-  width: min(260px, 68vw);
-  height: auto;
-  display: block;
-  margin: 0 0 1.4rem;
-  mix-blend-mode: multiply;
-  opacity: 0.9;
-}
-
-:root[data-paper='night'] .about-engraving {
-  mix-blend-mode: screen;
-  filter: invert(0.92);
+  margin: 0;
 }
 
 .about-crest h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 3.1rem);
-  font-weight: 400;
-  line-height: 1.08;
-  margin: 0 0 0.55rem;
+  font-size: clamp(1.95rem, 3.8vw, 2.55rem);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.18;
+  margin: 0 0 0.85rem;
 }
 
 .about-crest .article-subtitle {
   margin: 0;
 }
 
+.no-subtitle .about-crest h1 {
+  margin-bottom: 0;
+}
+
 .article-header {
   max-width: var(--measure);
-  margin-bottom: 2.35rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.article-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem 0.85rem;
-  margin-bottom: 0.95rem;
-}
-
-.article-series-crumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.article-series-crumb:hover {
-  text-decoration: underline;
+  margin-bottom: 0;
 }
 
 .article-title {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.8vw, 3.25rem);
-  font-weight: 400;
-  line-height: 1.06;
-  margin: 0 0 0.75rem;
+  font-size: clamp(1.95rem, 3.8vw, 2.55rem);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.18;
+  margin: 0 0 0.9rem;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-subtle);
+  margin: 0;
+}
+
+.article-meta a {
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.article-meta a.article-meta-series {
+  font-family: var(--font-display-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.article-meta a:hover {
+  color: var(--accent);
+}
+
+.article-meta-sep {
+  opacity: 0.5;
 }
 
 .article-subtitle {
   font-family: var(--font-display-serif);
   font-style: italic;
-  font-size: 1.24rem;
-  line-height: 1.45;
-  color: var(--ink-muted);
-  margin: 0 0 1.25rem;
-}
-
-.article-byline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.85rem;
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
-  color: var(--ink-subtle);
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  margin: 1.4rem 0 0;
 }
 
 .article-epigraph {
   max-width: var(--measure);
-  margin: 0 0 2.25rem;
-  padding: 0 0 0 1.2rem;
-  border-left: 2px solid var(--rule-strong);
+  margin: 0 0 2rem;
+  padding: 0;
   font-family: var(--font-display-serif);
   font-style: italic;
   color: var(--ink-muted);
-  font-size: 1.12rem;
-  line-height: 1.5;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.article-epigraph p {
+  margin: 0;
 }
 
 .article-epigraph footer {
-  margin-top: 0.4rem;
+  margin-top: 0.35rem;
   font-style: normal;
   font-family: var(--font-ui);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--ink-subtle);
 }
 
@@ -702,7 +776,7 @@ a:hover {
 .editorial-body {
   position: relative;
   max-width: var(--measure);
-  margin-bottom: 3.5rem;
+  margin-bottom: 4.5rem;
 }
 
 .editorial-body > p,
@@ -711,61 +785,64 @@ a:hover {
 .editorial-body > blockquote,
 .editorial-body > pre {
   margin-top: 0;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.7rem;
 }
 
-/* Medieval framed rubricated initial colliding cleanly with modern sans prose */
+/* Clean unframed typographic drop cap */
 .editorial-body.has-dropcap > p:first-of-type::first-letter {
   display: var(--dropcap-display);
   float: left;
-  font-family: var(--font-sc);
-  font-size: 3.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3.1rem;
   line-height: 0.86;
-  padding: 0.28rem 0.5rem 0.14rem;
-  margin: 0.18rem 0.68rem 0.12rem 0;
+  padding: 0.08rem 0.48rem 0 0;
+  margin: 0.08rem 0 0 0;
   color: var(--accent);
-  background: var(--bg-elevated);
-  border: 1px solid var(--rule-strong);
-  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--rule);
 }
 
 .editorial-body h2 {
   font-family: var(--font-display);
-  font-size: 1.72rem;
-  font-weight: 400;
-  line-height: 1.18;
-  margin: 2.75rem 0 0.9rem;
+  font-size: 1.62rem;
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.25;
+  margin: 3.75rem 0 1.25rem;
   color: var(--ink);
 }
 
 .editorial-body h3 {
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 2.1rem 0 0.7rem;
-  color: var(--accent);
+  font-family: var(--font-display-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 2.75rem 0 0.9rem;
+  color: var(--ink-soft);
+}
+
+.editorial-body em {
+  color: var(--ink-soft);
 }
 
 .editorial-body ul,
 .editorial-body ol {
-  padding-left: 1.35rem;
+  padding-left: 1.4rem;
 }
 
 .editorial-body li + li {
-  margin-top: 0.45rem;
+  margin-top: 0.7rem;
 }
 
 .editorial-body blockquote {
-  margin: 1.85rem 0;
-  padding: 0.2rem 0 0.2rem 1.35rem;
-  border-left: 2px solid var(--accent);
+  margin: 2.75rem 0;
+  padding: 0.35rem 0 0.35rem 1.65rem;
+  border-left: 2px solid var(--rule-strong);
   font-family: var(--font-display-serif);
   font-style: italic;
-  font-size: 1.18rem;
-  line-height: 1.52;
-  color: var(--ink-muted);
+  font-size: 1.12rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
 }
 
 .editorial-body blockquote p:last-child {
@@ -777,7 +854,7 @@ a:hover {
   border: 0;
   height: auto;
   text-align: center;
-  margin: 2.5rem 0;
+  margin: 3.5rem 0;
   overflow: visible;
 }
 
@@ -785,9 +862,9 @@ a:hover {
   content: '❦';
   display: inline-block;
   font-family: var(--font-display-serif);
-  font-size: 1.3rem;
-  color: var(--accent);
-  opacity: 0.85;
+  font-size: 1.25rem;
+  color: var(--ink-subtle);
+  opacity: 0.75;
 }
 
 .editorial-body code {
@@ -812,6 +889,35 @@ a:hover {
   padding: 0;
 }
 
+/* Body images, video and tweet embeds */
+.editorial-body figure.post-figure { margin: 2rem 0; }
+.editorial-body figure.post-figure img { display: block; max-width: 100%; height: auto; border-radius: 2px; }
+.editorial-body figure.post-figure figcaption {
+  margin-top: 0.6rem; font-family: var(--font-ui); font-size: 0.8rem; line-height: 1.5; color: var(--ink-subtle);
+}
+.editorial-body .embed-video { position: relative; aspect-ratio: 16 / 9; margin: 2rem 0; background: var(--rule); }
+.editorial-body .embed-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.editorial-body .embed-tweet { margin: 2rem 0; display: flex; justify-content: center; }
+.editorial-body .embed-tweet .twitter-tweet { margin: 0 !important; }
+.editorial-body .embed-error { color: var(--accent); font-family: var(--font-ui); font-size: 0.85rem; }
+@media print { .editorial-body .embed-video, .editorial-body .embed-tweet { display: none; } }
+
+/* Stock ticker chips: $NVDA */
+.editorial-body a.ticker, .tufte-note a.ticker {
+  display: inline-flex; align-items: center; gap: 0.3em; vertical-align: baseline;
+  padding: 0 0.45em 0 0.2em; margin: 0; border: 1px solid var(--rule, rgba(128,128,128,.35));
+  border-radius: 999px; font: 500 0.82em/1.5 var(--font-ui, Inter, system-ui, sans-serif);
+  letter-spacing: 0.02em; color: var(--ink, inherit); text-decoration: none; white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.editorial-body a.ticker:hover, .tufte-note a.ticker:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); }
+.ticker-icon {
+  display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%;
+  background: var(--accent); color: var(--bg); font-size: 0.78em; font-weight: 700; line-height: 1;
+  position: relative; overflow: hidden;
+}
+.ticker-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; border-radius: 50%; }
+
 /* Antique engraving figure helper */
 .editorial-body figure.engraving {
   margin: 2.25rem 0;
@@ -825,7 +931,7 @@ a:hover {
   opacity: 0.92;
 }
 
-:root[data-paper='night'] .editorial-body figure.engraving img {
+:root[data-paper='terminal'] .editorial-body figure.engraving img {
   mix-blend-mode: screen;
   filter: invert(0.92);
 }
@@ -837,7 +943,7 @@ a:hover {
   color: var(--ink-subtle);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1120px) {
   .editorial-body .fullwidth {
     width: calc(var(--measure) + var(--sidenote-gap) + var(--sidenote-width));
     max-width: calc(100vw - 2 * var(--content-pad-x));
@@ -863,28 +969,28 @@ label.margin-toggle {
 
 /* Modern crisp round bubble badge for footnote numbers */
 label.sidenote-number {
-  min-width: 1.25rem;
-  height: 1.25rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
   padding: 0 0.3rem;
   margin: 0 0.14rem;
   border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--rule-strong);
+  background: var(--accent);
+  border: 1px solid var(--accent);
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 600;
   line-height: 1;
   vertical-align: 0.22em;
-  color: var(--accent);
+  color: var(--bg);
   user-select: none;
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .tufte-note-wrap:hover label.sidenote-number,
 label.sidenote-number:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: color-mix(in srgb, var(--accent) 72%, black);
+  border-color: color-mix(in srgb, var(--accent) 72%, black);
+  color: var(--bg);
 }
 
 label.marginnote-trigger {
@@ -909,7 +1015,7 @@ label.marginnote-trigger {
   font-size: var(--text-sidenote);
   line-height: var(--leading-sidenote);
   letter-spacing: -0.004em;
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
   font-style: normal;
   font-weight: 400;
 }
@@ -924,42 +1030,48 @@ label.marginnote-trigger {
   padding: 0 0.25rem;
   margin-right: 0.4rem;
   border-radius: 999px;
-  background: var(--accent-soft);
+  background: transparent;
   font-family: var(--font-ui);
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-size: 0.66rem;
+  font-weight: 500;
   line-height: 1;
-  color: var(--accent);
+  color: var(--ink-subtle);
   vertical-align: 0.05em;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-@media (min-width: 1080px) {
+.tufte-note-wrap:hover .sidenote-marker {
+  background: color-mix(in srgb, var(--accent) 72%, black);
+  color: var(--bg);
+}
+
+@media (min-width: 1120px) {
   .sidenote,
   .marginnote {
     float: right;
     clear: right;
     width: var(--sidenote-width);
     margin-right: calc(-1 * (var(--sidenote-width) + var(--sidenote-gap)));
-    margin-top: 0.15rem;
-    margin-bottom: 1.15rem;
-    padding: 0.65rem 0.85rem;
-    background: var(--bg-elevated);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
+    margin-top: 0.2rem;
+    margin-bottom: 1.2rem;
+    padding: 0 0 0 0.85rem;
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    border-radius: 0;
     vertical-align: baseline;
     position: relative;
-    transition: border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    transition: border-color 140ms ease, color 140ms ease;
   }
 
   .tufte-note-wrap:hover .sidenote,
   .tufte-note-wrap:hover .marginnote {
-    border-color: var(--accent);
-    color: var(--ink);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border-left-color: var(--accent);
+    color: var(--ink-muted);
   }
 }
 
-@media (max-width: 1079px) {
+@media (max-width: 1119px) {
   label.marginnote-trigger {
     display: inline-flex;
   }
@@ -987,12 +1099,12 @@ label.marginnote-trigger {
 
 .serial-nav {
   max-width: var(--measure);
-  margin: 3rem 0 4rem;
-  padding-top: 1.75rem;
+  margin: 4.5rem 0 5rem;
+  padding-top: 2.5rem;
   border-top: 1px solid var(--rule);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
+  gap: 1.75rem;
 }
 
 .serial-nav-card {
@@ -1022,15 +1134,18 @@ label.marginnote-trigger {
 
 .serial-nav-title {
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
+  font-optical-sizing: auto;
+  font-size: 1.2rem;
   color: var(--ink);
 }
 
 /* ---------- Footer ---------- */
 
 .site-footer {
-  margin-top: 4rem;
-  padding: 1.6rem 0 3rem;
+  margin-top: 5.5rem;
+  padding: 2rem 0 4rem;
   border-top: 1px solid var(--rule);
   font-family: var(--font-ui);
   font-size: 0.76rem;
@@ -1054,6 +1169,7 @@ label.marginnote-trigger {
 @media print {
   .masthead-nav,
   .style-drawer,
+  .theme-switch,
   .serial-nav {
     display: none !important;
   }

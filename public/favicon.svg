@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#f4efe4" />
-  <rect x="4" y="4" width="56" height="56" rx="4" fill="none" stroke="#9e2a1f" stroke-width="1.6" />
-  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#9e2a1f">F</text>
+  <rect width="64" height="64" rx="10" fill="#f8f9fb" />
+  <rect x="4" y="4" width="56" height="56" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+  <!-- "H" outline from UnifrakturCook Bold (SIL Open Font License), converted to a path so no font is needed -->
+  <path transform="translate(18.39 44.79) scale(0.022 -0.022)" fill="#181d27" d="M39 1220Q334 1386 605 1535Q834 1432 1042 1384L764 1191Q700 1205 644.5 1233.5Q589 1262 547.5 1272Q506 1282 473.5 1282Q441 1282 415.5 1250Q390 1218 390 1191Q390 1164 391 1154L390 881L755 1110Q1000 890 1210 599Q1126 355 1015 128.5Q904 -98 731 -289Q655 -372 586 -372Q545 -372 512 -346.5Q479 -321 454 -297.5Q429 -274 402 -251Q681 -183 791 29Q867 176 867 322Q867 387 848 470.5Q829 554 720 725Q652 833 560 833Q505 833 442 795Q425 785 390 762L389 461Q387 421 409.5 408.5Q432 396 466.5 384Q501 372 558.5 353.5Q616 335 697 334L477 31Q215 90 27 186Q97 456 97 714.5Q97 973 39 1220Z" />
 </svg>

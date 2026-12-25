@@ -5,9 +5,11 @@ subtitle: "Personal notes on defense, financial market structure, and local AI"
 
 The site you're on is my personal notebook. I write here to think out loud, and mostly about three things I spend a lot of time building and studying: **defense**, **finance** (including an ongoing serial on building a one-person systematic trading desk), and **local AI**. None of these articles are written using AI, and I expect them to contain some generalisations, mistakes and misinterpretations on my part. 
 
-In my day job I build petabyte-scale data ingestion and delivery pipelines for crypto finance at [Allium](https://allium.so). 
+In my day job I build petabyte-scale data ingestion and delivery pipelines for crypto finance at [**Allium**](https://allium.so), and package them for the needs of clients like Bloomberg, Fidelity and NASDAQ. 
 
-In defense I spend particular time on EW and RF. I was a finalist at the Cyberagentur der Bundeswehr's SPECTRA Challenge 2025, focusing on COTS solutions to jamming in the Ukrainian context.
+In defense I spend a lot of time on EW and RF. I was a finalist at the Cyberagentur der Bundeswehr's SPECTRA Challenge 2025 (focusing on COTS solutions to jamming in the Ukrainian context) and have given a number of talks on the future of cognitive radio in defense.
+
+I hold a bachelor's degree in graphic design from a university you've never heard of.
 
 ---
 

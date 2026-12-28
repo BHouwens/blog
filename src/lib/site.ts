@@ -25,7 +25,7 @@ export interface TopicMeta {
 }
 
 export const DEFAULT_ENGRAVING: EngravingMeta = {
-  file: 'engravings/printer-1568.png',
+  file: 'engravings/printer-1568.webp',
   title: 'Der Buchdrucker (The Printer, 1568)',
   caption: 'Der Buchdrucker · Jost Amman, 1568',
   ratio: '560 / 658',
@@ -39,7 +39,7 @@ export const TOPICS: Record<TopicSlug, TopicMeta> = {
     description:
       'Notes on defense technology, procurement economics, autonomous systems, and how industrial reality shapes modern deterrence.',
     engraving: {
-      file: 'engravings/ordnance-1568.png',
+      file: 'engravings/ordnance-1568.webp',
       title: 'Der Zeugmeister (Master of Ordnance, 1568)',
       caption: 'Der Zeugmeister · Jost Amman, 1568',
       ratio: '560 / 742',
@@ -52,7 +52,7 @@ export const TOPICS: Record<TopicSlug, TopicMeta> = {
     description:
       'Dispatches on how global markets actually behave under friction, why most compelling stories fail, and the craft of running a one-person systematic desk.',
     engraving: {
-      file: 'engravings/mintmaster-1568.png',
+      file: 'engravings/mintmaster-1568.webp',
       title: 'Der Münzmeister (The Mintmaster, 1568)',
       caption: 'Der Münzmeister · Jost Amman, 1568',
       ratio: '449 / 592',
@@ -65,7 +65,7 @@ export const TOPICS: Record<TopicSlug, TopicMeta> = {
     description:
       'Field reports on running capable AI locally — hardware economics, open weights, agentic workflows, and keeping critical workflows private and owned.',
     engraving: {
-      file: 'engravings/clockmaker-1568.png',
+      file: 'engravings/clockmaker-1568.webp',
       title: 'Der Uhrmacher (The Clockmaker, 1568)',
       caption: 'Der Uhrmacher · Jost Amman, 1568',
       ratio: '444 / 599',

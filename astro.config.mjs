@@ -15,6 +15,9 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [mdx()],
   markdown: {
     shikiConfig: {

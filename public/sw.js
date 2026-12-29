@@ -1,7 +1,8 @@
 // Service Worker: bypasses GitHub Pages' 10-minute Cache-Control limit.
 // - Static assets (/fonts/, /engravings/, /favicon.svg): Cache-First
 // - Same-origin HTML navigations: Stale-While-Revalidate (instant paint + background refresh)
-const CACHE = 'houwens-v3';
+// - Idle precache message from the page warms sibling HTML routes for 0ms navigations
+const CACHE = 'houwens-v4';
 const IMMUTABLE_RE = /\/(?:fonts|engravings)\/|\/favicon\.svg$/;
 
 self.addEventListener('install', () => {
@@ -14,6 +15,28 @@ self.addEventListener('activate', (event) => {
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || data.type !== 'precache' || !Array.isArray(data.urls)) return;
+
+  event.waitUntil(
+    caches.open(CACHE).then((cache) =>
+      Promise.all(
+        data.urls.map(async (rawUrl) => {
+          try {
+            const url = new URL(rawUrl, self.location.origin);
+            if (url.origin !== self.location.origin) return;
+            const req = new Request(url.href, { credentials: 'same-origin' });
+            if (await cache.match(req)) return;
+            const res = await fetch(req);
+            if (res.ok) await cache.put(req, res.clone());
+          } catch {}
+        })
+      )
+    )
   );
 });
 

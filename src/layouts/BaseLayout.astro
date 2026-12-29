@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import '../styles/theme.css';
 import '../styles/global.css';
 import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SHOW_TALKS, withBase } from '../lib/site';
@@ -36,6 +37,38 @@ const fontUrls = {
 };
 
 const swUrl = withBase('sw.js');
+
+// Precache sibling HTML pages during idle time after load (capped to keep future growth light).
+const publishedPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const seriesSlugs = Array.from(
+  new Set(publishedPosts.map((p) => p.data.seriesSlug).filter((s): s is string => Boolean(s)))
+);
+const precacheUrls = Array.from(
+  new Set([
+    withBase(''),
+    withBase('about/'),
+    ...(SHOW_TALKS ? [withBase('talks/')] : []),
+    ...publishedPosts.slice(0, 10).map((p) => withBase(`posts/${p.id}/`)),
+    ...seriesSlugs.map((slug) => withBase(`series/${slug}/`)),
+  ])
+);
+
+const speculationRules = JSON.stringify({
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { href_matches: '/*.xml' } },
+          ...(SHOW_TALKS ? [] : [{ not: { href_matches: '/talks*' } }]),
+        ],
+      },
+      eagerness: 'eager',
+    },
+  ],
+});
 
 const latinRange =
   'U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+2190-2193,U+2212,U+2295,U+2766';
@@ -106,9 +139,7 @@ const fontFaceCss = [
         } catch {}
       })();
     </script>
-    <script type="speculationrules" is:inline>
-      {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}
-    </script>
+    <script type="speculationrules" is:inline set:html={speculationRules} />
   </head>
 
   <body>
@@ -200,7 +231,7 @@ const fontFaceCss = [
       </footer>
     </div>
 
-    <script is:inline define:vars={{ swUrl }}>
+    <script is:inline define:vars={{ swUrl, precacheUrls }}>
       (() => {
         const btn = document.getElementById('style-toggle-btn');
         const panel = document.getElementById('style-panel');
@@ -331,10 +362,25 @@ const fontFaceCss = [
           document.addEventListener('touchstart', prefetch, { capture: true, passive: true });
         }
 
-        // Register Service Worker after load so it never competes with first paint
+        // Register Service Worker after load and precache sibling pages when idle
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', () => {
-            navigator.serviceWorker.register(swUrl).catch(() => {});
+            navigator.serviceWorker
+              .register(swUrl)
+              .then(() => navigator.serviceWorker.ready)
+              .then((reg) => {
+                if (navigator.connection?.saveData) return;
+                const warm = () => {
+                  const targets = precacheUrls.filter((u) => u !== location.pathname);
+                  if (targets.length) reg.active?.postMessage({ type: 'precache', urls: targets });
+                };
+                if ('requestIdleCallback' in window) {
+                  requestIdleCallback(warm, { timeout: 2500 });
+                } else {
+                  setTimeout(warm, 800);
+                }
+              })
+              .catch(() => {});
           });
         }
       })();

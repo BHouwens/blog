@@ -10,7 +10,7 @@ if (!talks) throw new Error('Missing src/content/pages/talks.md');
 const { Content } = await render(talks);
 ---
 
-<BaseLayout title="Talks & Publications" noindex currentPath="talks">
+<BaseLayout title="Talks & Publications" noindex currentPath="talks" preloadPlate={printerUrl} preloadPlateDesktopOnly>
   <div class:list={['article-hero-grid', { 'no-subtitle': !talks.data.subtitle }]}>
     <header class="about-crest">
       <h1>{talks.data.title}</h1>

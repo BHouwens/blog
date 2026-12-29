@@ -1,7 +1,7 @@
 // Service Worker: bypasses GitHub Pages' 10-minute Cache-Control limit.
 // - Static assets (/fonts/, /engravings/, /favicon.svg): Cache-First
 // - Same-origin HTML navigations: Stale-While-Revalidate (instant paint + background refresh)
-const CACHE = 'houwens-v1';
+const CACHE = 'houwens-v2';
 const IMMUTABLE_RE = /\/(?:fonts|engravings)\/|\/favicon\.svg$/;
 
 self.addEventListener('install', () => {

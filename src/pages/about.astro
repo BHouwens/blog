@@ -10,7 +10,7 @@ if (!about) throw new Error('Missing src/content/pages/about.md');
 const { Content } = await render(about);
 ---
 
-<BaseLayout title="About" currentPath="about">
+<BaseLayout title="About" currentPath="about" preloadPlate={printerUrl} preloadPlateDesktopOnly>
   <div class:list={['article-hero-grid', { 'no-subtitle': !about.data.subtitle }]}>
     <header class="about-crest">
       <h1>{about.data.title}</h1>

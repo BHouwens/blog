@@ -40,6 +40,8 @@ if (post.data.seriesSlug) {
   title={post.data.title}
   description={post.data.description || post.data.subtitle}
   currentPath={post.data.topic}
+  preloadPlate={plateUrl}
+  preloadPlateDesktopOnly
 >
   <article>
     <div class:list={['article-hero-grid', { 'no-subtitle': !post.data.subtitle }]}>

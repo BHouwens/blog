@@ -9,6 +9,8 @@ interface Props {
   description?: string;
   currentPath?: string;
   noindex?: boolean;
+  preloadPlate?: string;
+  preloadPlateDesktopOnly?: boolean;
 }
 
 const {
@@ -16,9 +18,14 @@ const {
   description = SITE_DESCRIPTION,
   currentPath = '',
   noindex = false,
+  preloadPlate,
+  preloadPlateDesktopOnly = false,
 } = Astro.props;
 
 const pageTitle = title === SITE_TITLE ? SITE_TITLE : `${title} — ${SITE_TITLE}`;
+
+const FAVICON_DATA_URI =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f8f9fb'/%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='none' stroke='%232563eb' stroke-width='1.8'/%3E%3Cpath transform='translate(18.39 44.79) scale(0.022 -0.022)' fill='%23181d27' d='M39 1220Q334 1386 605 1535Q834 1432 1042 1384L764 1191Q700 1205 644.5 1233.5Q589 1262 547.5 1272Q506 1282 473.5 1282Q441 1282 415.5 1250Q390 1218 390 1191Q390 1164 391 1154L390 881L755 1110Q1000 890 1210 599Q1126 355 1015 128.5Q904 -98 731 -289Q655 -372 586 -372Q545 -372 512 -346.5Q479 -321 454 -297.5Q429 -274 402 -251Q681 -183 791 29Q867 176 867 322Q867 387 848 470.5Q829 554 720 725Q652 833 560 833Q505 833 442 795Q425 785 390 762L389 461Q387 421 409.5 408.5Q432 396 466.5 384Q501 372 558.5 353.5Q616 335 697 334L477 31Q215 90 27 186Q97 456 97 714.5Q97 973 39 1220Z'/%3E%3C/svg%3E";
 
 const fontUrls = {
   literata: withBase('fonts/literata-latin.woff2'),
@@ -49,12 +56,25 @@ const fontFaceCss = `
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{pageTitle}</title>
-    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="icon" type="image/svg+xml" href={FAVICON_DATA_URI} />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={withBase('rss.xml')} />
 
     <!-- Self-hosted Latin WOFF2 fonts: zero render-blocking external CSS or third-party handshakes -->
     <link rel="preload" as="font" type="font/woff2" href={fontUrls.literata} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fontUrls.literataItalic} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={fontUrls.inter} crossorigin />
+    {
+      preloadPlate && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          href={preloadPlate}
+          crossorigin
+          media={preloadPlateDesktopOnly ? '(min-width: 1120px)' : undefined}
+        />
+      )
+    }
     <style set:html={fontFaceCss} />
 
     <!-- Apply saved reading preferences before first paint (and load optional fonts on demand) -->

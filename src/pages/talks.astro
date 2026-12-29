@@ -2,15 +2,16 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MarginPlate from '../components/MarginPlate.astro';
-import { DEFAULT_ENGRAVING, withBase } from '../lib/site';
+import { DEFAULT_ENGRAVING } from '../lib/site';
+import { publicDataUri } from '../lib/inlineAssets';
 
-const printerUrl = withBase(DEFAULT_ENGRAVING.file);
+const printerUrl = publicDataUri(DEFAULT_ENGRAVING.file, 'image/webp');
 const talks = await getEntry('pages', 'talks');
 if (!talks) throw new Error('Missing src/content/pages/talks.md');
 const { Content } = await render(talks);
 ---
 
-<BaseLayout title="Talks & Publications" noindex currentPath="talks" preloadPlate={printerUrl} preloadPlateDesktopOnly>
+<BaseLayout title="Talks & Publications" noindex currentPath="talks">
   <div class:list={['article-hero-grid', { 'no-subtitle': !talks.data.subtitle }]}>
     <header class="about-crest">
       <h1>{talks.data.title}</h1>

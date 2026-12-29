@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MarginPlate from '../../components/MarginPlate.astro';
 import { estimateReadingMinutes, formatDate, TOPICS, toRoman, withBase } from '../../lib/site';
+import { publicDataUri } from '../../lib/inlineAssets';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -19,7 +20,8 @@ const readingMins = estimateReadingMinutes(post.body || '');
 const topicMeta = TOPICS[post.data.topic];
 const issueTag =
   post.data.issueLabel || (post.data.issue ? `Issue ${toRoman(post.data.issue)}` : null);
-const plateUrl = withBase(topicMeta.engraving.file);
+const plateUrl = publicDataUri(topicMeta.engraving.file, 'image/webp');
+const hasCode = (post.body || '').includes('`') || /<(code|pre)\b/i.test(post.body || '');
 
 // Resolve previous & next issues when this post belongs to a series
 let prevPost = null;
@@ -40,8 +42,7 @@ if (post.data.seriesSlug) {
   title={post.data.title}
   description={post.data.description || post.data.subtitle}
   currentPath={post.data.topic}
-  preloadPlate={plateUrl}
-  preloadPlateDesktopOnly
+  includeMono={hasCode}
 >
   <article>
     <div class:list={['article-hero-grid', { 'no-subtitle': !post.data.subtitle }]}>

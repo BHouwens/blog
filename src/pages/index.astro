@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEFAULT_ENGRAVING, formatDate, TOPIC_LIST, TOPICS, toRoman, withBase } from '../lib/site';
+import { publicDataUri } from '../lib/inlineAssets';
 
 const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -34,6 +35,8 @@ function formatShortDate(date: Date): string {
   return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 }
 
+const defaultPlateDataUri = publicDataUri(DEFAULT_ENGRAVING.file, 'image/webp');
+
 const plateMap = {
   all: {
     url: withBase(DEFAULT_ENGRAVING.file),
@@ -53,7 +56,7 @@ const plateMap = {
 };
 ---
 
-<BaseLayout currentPath="home" preloadPlate={plateMap.all.url}>
+<BaseLayout currentPath="home" includeMono>
   <div class="editorial-home-grid">
     <section class="home-stream" aria-label="Articles">
       <div class="filter-bar" role="tablist" aria-label="Filter by topic">
@@ -135,7 +138,7 @@ const plateMap = {
         <div
           class="woodcut-plate"
           id="sidebar-plate-art"
-          style={`aspect-ratio: ${plateMap.all.ratio}; -webkit-mask-image: url(${plateMap.all.url}); mask-image: url(${plateMap.all.url});`}
+          style={`aspect-ratio: ${plateMap.all.ratio}; -webkit-mask-image: url(${defaultPlateDataUri}); mask-image: url(${defaultPlateDataUri});`}
           aria-hidden="true"
         />
         <figcaption class="sidebar-plate-caption" id="sidebar-plate-caption">
